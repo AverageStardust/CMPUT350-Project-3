@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.28)
-project(platformer LANGUAGES C CXX)
+project(rts LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -17,4 +17,4 @@ function(enable_warnings target)
 endfunction()
 
 add_subdirectory(engine)
-add_subdirectory(platformer)
+add_subdirectory(rts)
