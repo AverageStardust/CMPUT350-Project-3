@@ -44,8 +44,8 @@
 - Gravity System
 - Movement System
 - Spawn System
-#### Project Part 3
--
 - Score System
 - Create/initialize Player
 - Collectables
+#### Project Part 3
+-
