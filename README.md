@@ -1,4 +1,4 @@
-# CMPUT 350 HW 2
+# CMPUT 350 HW 3
 
 ## Programming Referances
 - https://en.cppreference.com/cpp
@@ -11,10 +11,10 @@
 - Inputs are handled by an Input Manager.
 - The game keeps its speed and acceleration units in pixels/second and pixels/second^2. Thus it's nearly able to deal with variable framerate (however, the game is locked at 60fps because of the current drag implementation).
 - Dynamic camera screen percentages are slightly different from those listed in spec.
-- 67
 
 ## Contributions
 ### Wren Durbano
+#### Project Part 2
 - Custom storage system
 - MathUtil (copied from Project 1)
 - Map loading
@@ -33,15 +33,19 @@
 - Screenshake
 - Spawner
 - General optimization, fixes, & polish
-- 67
+#### Project Part 3
+-
 
 ### Liam Latham
+#### Project Part 2
 - Sound Manager
 - Sprite Manager
 - CollisionLate System
 - Gravity System
 - Movement System
 - Spawn System
+#### Project Part 3
+-
 - Score System
 - Create/initialize Player
 - Collectables
