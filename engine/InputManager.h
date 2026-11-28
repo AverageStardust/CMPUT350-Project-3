@@ -22,6 +22,8 @@ public:
 private:
     template <typename... Any>
     friend class ECSEngine;
+    template <typename... Components>
+    friend class ECSScene;
 
     std::bitset<Key::Count> mKeyDown;
     std::bitset<Key::Count> mLastKeyDown;

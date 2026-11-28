@@ -14,9 +14,10 @@ int main(int argc, char* argv[]) {
     // Set up engine with scenes
     Engine engine(1024, 768, "ECS Engine");
     auto mainScene = engine.MakeScene();
+    engine.AddScene(mainScene);
 
     // Load sounds
-    auto& som = mainScene->GetSoundManager();
+    auto& som = engine.GetSoundManager();
     ECSEngine::SoundID footstepSound =
         som.RegisterSound(resourcePath("footstep_grass_003.ogg"));
     ECSEngine::SoundID landingSound =
@@ -27,7 +28,7 @@ int main(int argc, char* argv[]) {
 
     // Managers
     auto& em = mainScene->GetEntityManager();
-    auto& sp = mainScene->GetSpriteManager();
+    auto& sp = engine.GetSpriteManager();
 
     // Load maps
     ECSEngine::SpriteID spawnerSprite = sp.RegisterSprite(
@@ -94,7 +95,7 @@ int main(int argc, char* argv[]) {
     sm.AddSystem(std::make_unique<ECSEngine::SpriteSystem<COMPONENTS>>());
     sm.AddSystem(std::make_unique<ECSEngine::SpawnSystem<COMPONENTS>>());
 
-    engine.AddScene(mainScene);
+
     engine.Run();
     return 0;
 }

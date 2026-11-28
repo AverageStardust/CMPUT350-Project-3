@@ -24,8 +24,6 @@ enum tSceneReturn {
 template <typename... Components>
 class SceneView {
 public:
-	virtual SoundManager& GetSoundManager() = 0;
-	virtual SpriteManager& GetSpriteManager() = 0;
 	virtual EntityManager<Components...> &GetEntityManager() = 0;
 	virtual WindowManager &GetWindowManager() = 0;
 	virtual SystemManager<Components...> &GetSystemManager() = 0;
@@ -41,10 +39,6 @@ public:
 	ECSScene(WindowManager window, InputManager input) : mWindowManager(window), mInputManager(input) {};
     ~ECSScene() {};
 
-	SoundManager& GetSoundManager() override { return mSoundManager; }
-
-    SpriteManager& GetSpriteManager() override { return mSpriteManager; }
-
     EntityManager<Components...>& GetEntityManager() override { return mEntityManager; }
 
     WindowManager& GetWindowManager() override { return mWindowManager; }
@@ -56,11 +50,7 @@ public:
 
 	[[nodiscard]] tSceneReturn DoOneFrame(EngineView<Components...> *engine) override
 	{
-		if (mSystemManager.Run(engine, this) == kExit)
-			return kSceneDone;
-
-		// cleanup old objects
-		mSoundManager.Cleanup();
+		if (mSystemManager.Run(engine) == kExit) { return kSceneDone; }
 
 		std::shared_ptr<sf::RenderWindow> window = mWindowManager.GetWindow();
 
@@ -110,8 +100,6 @@ private:
 
 	EntityManager<Components...> mEntityManager;
 	SystemManager<Components...> mSystemManager;
-	SpriteManager mSpriteManager;
-    SoundManager mSoundManager;
 	WindowManager mWindowManager;
 	InputManager mInputManager;
 

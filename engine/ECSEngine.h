@@ -22,7 +22,10 @@ template <typename... Components>
 class EngineView {
 public:
     virtual WindowManager& GetWindowManager() = 0;
+    virtual SoundManager& GetSoundManager() = 0;
+	virtual SpriteManager& GetSpriteManager() = 0;
     virtual InputManager& GetInputManager() = 0;
+    virtual EntityManager<Components...> &GetEntityManager() = 0;
 
     virtual std::shared_ptr<SceneView<Components...>> GetScene() = 0;
     virtual std::shared_ptr<SceneView<Components...>> MakeScene() = 0;
@@ -40,6 +43,10 @@ public:
         std::shared_ptr<sf::RenderWindow> window = mWindowManager.GetWindow();
 
         while (window->isOpen()) {
+
+            // cleanup old objects
+		    mSoundManager.Cleanup();
+
             // clear background
             window->clear(sf::Color::Black);
 
@@ -51,6 +58,7 @@ public:
 
             // run scenes
             for (std::shared_ptr<SceneView<Components...>> scene : mScenes) {
+                activeScene = scene;
                 if (scene->DoOneFrame(this) == kSceneDone) { window->close(); }
             }
 
@@ -61,7 +69,15 @@ public:
 
     WindowManager& GetWindowManager() override { return mWindowManager; }
 
+    SoundManager& GetSoundManager() override { return mSoundManager; }
+
+    SpriteManager& GetSpriteManager() override { return mSpriteManager; }
+
     InputManager& GetInputManager() override { return mInputManager; }
+
+    // Here so that system code doesn't need to be fully rewritten
+    // Note that this 
+    EntityManager<Components...>& GetEntityManager() override { return activeScene->GetEntityManager(); } 
 
 
     std::shared_ptr<SceneView<Components...>> GetScene() override { return mScenes.back(); }
@@ -72,16 +88,23 @@ public:
 		return std::shared_ptr<ECSScene<Components...>>(ptr);
 	}
 
-	void AddScene(std::shared_ptr<SceneView<Components...>> scene) override { mNewScenes.push_back(scene); }
+	void AddScene(std::shared_ptr<SceneView<Components...>> scene) override {
+        mNewScenes.push_back(scene);
+        activeScene = scene;
+    }
 
 	void PopScene() { mScenes.pop_back(); }
 
 
 private:
     WindowManager mWindowManager;
+    SpriteManager mSpriteManager;
+    SoundManager mSoundManager;
     InputManager mInputManager;
     std::vector<std::shared_ptr<SceneView<Components...>>> mScenes;
     std::vector<std::shared_ptr<SceneView<Components...>>> mNewScenes;
+
+    std::shared_ptr<SceneView<Components...>> activeScene;
 };
 
 }  // namespace ECSEngine
