@@ -47,6 +47,9 @@ public:
             // cleanup old objects
 		    mSoundManager.Cleanup();
 
+            // process inputs
+            mInputManager.update(window);
+
             // clear background
             window->clear(sf::Color::Black);
 
@@ -55,6 +58,7 @@ public:
 
             // run scenes
             for (std::shared_ptr<SceneView<Components...>> scene : mScenes) {
+                activeScene = scene;
                 if (scene->DoOneFrame(this) == kSceneDone) { window->close(); }
             }
 
@@ -97,6 +101,8 @@ public:
             }
             if (mNewScenes.size() > 0) { mNewScenes.clear(); }
     }
+
+    std::shared_ptr<SceneView<Components...>> GetActive() { return activeScene; }
 
 private:
     WindowManager mWindowManager;

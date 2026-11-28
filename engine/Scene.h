@@ -50,17 +50,15 @@ public:
 
 	[[nodiscard]] tSceneReturn DoOneFrame(EngineView<Components...> *engine) override
 	{
-		if (mSystemManager.Run(engine) == kExit) { return kSceneDone; }
+		if (mSystemManager.Run(engine) != kExit) { 
+			std::cout << "found it";
+			return kSceneDone; }
 
 		std::shared_ptr<sf::RenderWindow> window = mWindowManager.GetWindow();
 
-		mInputManager.update(window);
 		if (mInputManager.KeyJustPressed(Key::Grave)) {
 			debug = !debug;
 		}
-
-		// clear background
-		window->clear(sf::Color::Black);
 
 		// run systems
 		if (!mSystemManager.Run(engine)) {
