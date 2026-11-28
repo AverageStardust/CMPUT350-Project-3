@@ -20,9 +20,6 @@ namespace ECSEngine {
 template <typename... Components>
 class EngineView {
 public:
-    virtual SoundManager& GetSoundManager() = 0;
-    virtual SpriteManager& GetSpriteManager() = 0;
-    virtual EntityManager<Components...>& GetEntityManager() = 0;
     virtual WindowManager& GetWindowManager() = 0;
     virtual InputManager& GetInputManager() = 0;
 };
@@ -38,24 +35,12 @@ public:
         std::shared_ptr<sf::RenderWindow> window = mWindowManager.GetWindow();
 
         while (window->isOpen()) {
-            // cleanup old objects
-            mSoundManager.Cleanup();
-
-            mInputManager.update(window);
-            if (mInputManager.KeyJustPressed(Key::Grave)) {
-                debug = !debug;
-            }
-
             // clear background
             window->clear(sf::Color::Black);
 
-            // run systems
-            if (!mSystemManager.Run(this)) {
-                window->close();
-            }
-
-            if (debug) {
-                DebugDraw();
+            // run scenes
+            for (SceneView scene : mScenes) {
+                if (scene.DoOneFrame(this) == kSceneDone) { window->close(); }
             }
 
             // display window
@@ -67,13 +52,23 @@ public:
 
     SpriteManager& GetSpriteManager() override { return mSpriteManager; }
 
-    EntityManager<Components...>& GetEntityManager() override { return mEntityManager; }
-
     WindowManager& GetWindowManager() override { return mWindowManager; }
 
-    SystemManager<Components...>& GetSystemManager() { return mSystemManager; }
-
     InputManager& GetInputManager() override { return mInputManager; }
+
+
+    std::shared_ptr<SceneView<Components...>> GetScene() override { return mScenes.back(); }
+
+	std::shared_ptr<SceneView<Components...>> MakeScene() override
+	{
+		auto ptr = new ECSScene<Components...>(mWindowManager, mInputManager);
+		return std::shared_ptr<ECSScene<Components...>>(ptr);
+	}
+
+	void AddScene(std::shared_ptr<SceneView<Components...>> scene) override { mNewScenes.push_back(scene); }
+
+	void PopScene() { mScenes.pop_back(); }
+
 
 private:
     void DebugDraw() {
@@ -95,14 +90,9 @@ private:
         }
     };
 
-    EntityManager<Components...> mEntityManager;
-    SystemManager<Components...> mSystemManager;
-    SpriteManager mSpriteManager;
-    SoundManager mSoundManager;
     WindowManager mWindowManager;
     InputManager mInputManager;
-
-    bool debug = false;
+    std::vector<ECSScene> mScenes;
 };
 
 }  // namespace ECSEngine

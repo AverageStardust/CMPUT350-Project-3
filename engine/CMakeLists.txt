@@ -27,6 +27,7 @@ set(ECS_ENGINE_FILES
     Entity.h
     MathUtil.h MathUtil.cpp
     Keyboard.h
+    Scene.h
 )
 
 set(ECS_COMPONENT_FILES
