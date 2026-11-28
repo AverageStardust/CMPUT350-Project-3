@@ -11,11 +11,12 @@ int main(int argc, char* argv[]) {
     srand(time(0));
     setupResources(argc, argv);
 
-    // Engine test code
-    Engine engine(1024, 768, "Test Engine");
+    // Set up engine with scenes
+    Engine engine(1024, 768, "ECS Engine");
+    std::shared_ptr<ECSScene<Components...>> mainScene = engine.MakeScene();
 
     // Load sounds
-    auto& som = engine.GetSoundManager();
+    auto& som = mainScene->GetSoundManager();
     ECSEngine::SoundID footstepSound =
         som.RegisterSound(resourcePath("footstep_grass_003.ogg"));
     ECSEngine::SoundID landingSound =
@@ -25,8 +26,8 @@ int main(int argc, char* argv[]) {
     ECSEngine::SoundID dashSound = som.RegisterSound(resourcePath("laserLarge_000.ogg"));
 
     // Managers
-    auto& em = engine.GetEntityManager();
-    auto& sp = engine.GetSpriteManager();
+    auto& em = mainScene->GetEntityManager();
+    auto& sp = mainScene->GetSpriteManager();
 
     // Load maps
     ECSEngine::SpriteID spawnerSprite = sp.RegisterSprite(
@@ -82,7 +83,7 @@ int main(int argc, char* argv[]) {
     em.AddComponent(camera, ECSEngine::CameraShake{});
 
     // Add all systems
-    auto& sm = engine.GetSystemManager();
+    auto& sm = mainScene->GetSystemManager();
     sm.AddSystem(std::make_unique<ECSEngine::InputSystem<COMPONENTS>>());
     sm.AddSystem(std::make_unique<ECSEngine::GravitySystem<COMPONENTS>>());
     sm.AddSystem(std::make_unique<ECSEngine::MovementSystem<COMPONENTS>>());
@@ -93,6 +94,7 @@ int main(int argc, char* argv[]) {
     sm.AddSystem(std::make_unique<ECSEngine::SpriteSystem<COMPONENTS>>());
     sm.AddSystem(std::make_unique<ECSEngine::SpawnSystem<COMPONENTS>>());
 
+    engine.AddScene(mainScene);
     engine.Run();
     return 0;
 }

@@ -60,7 +60,7 @@ std::ifstream& ReadRect(std::ifstream& os, ECSEngine::Rect& rect) {
     return os;
 }
 
-bool ReadDictionaryLine(Engine& engine, std::ifstream& file, int dictionaryType,
+bool ReadDictionaryLine(std::shared_ptr<SceneView<Components...>> scene, std::ifstream& file, int dictionaryType,
                         std::unordered_map<char, TileType>& dictionary) {
     std::string symbolStr;
     file >> symbolStr;
@@ -82,7 +82,7 @@ bool ReadDictionaryLine(Engine& engine, std::ifstream& file, int dictionaryType,
     file >> std::ws;
 
     ECSEngine::Ticket spriteId =
-        engine.GetSpriteManager().RegisterSprite(resourcePath(sheetPath), sheetBounds);
+        scene->GetSpriteManager().RegisterSprite(resourcePath(sheetPath), sheetBounds);
 
     if (dictionaryType == 2) {
         ECSEngine::Rect collisionBounds;
@@ -96,7 +96,7 @@ bool ReadDictionaryLine(Engine& engine, std::ifstream& file, int dictionaryType,
     return true;
 }
 
-std::unordered_map<char, TileType> ReadDictionary(Engine& engine, std::ifstream& file) {
+std::unordered_map<char, TileType> ReadDictionary(std::shared_ptr<SceneView<Components...>> scene, std::ifstream& file) {
     int dictionaryType;
 
     expectStr(file, "dictionary");
@@ -108,14 +108,14 @@ std::unordered_map<char, TileType> ReadDictionary(Engine& engine, std::ifstream&
     }
 
     std::unordered_map<char, TileType> dictionary;
-    while (ReadDictionaryLine(engine, file, dictionaryType, dictionary));
+    while (ReadDictionaryLine(scene, file, dictionaryType, dictionary));
 
     return dictionary;
 }
 
-void AddTile(Engine& engine, TileType& type, ECSEngine::Point2D position,
+void AddTile(std::shared_ptr<SceneView<Components...>> scene, TileType& type, ECSEngine::Point2D position,
              ECSEngine::SpriteID spawnSprite, ECSEngine::Point2D spawnSize) {
-    ECSEngine::EntityManager<COMPONENTS>& entityManager = engine.GetEntityManager();
+    ECSEngine::EntityManager<COMPONENTS>& entityManager = scene->GetEntityManager();
     ECSEngine::EntityID entity = entityManager.CreateEntity();
 
     entityManager.AddComponent(entity, ECSEngine::LocationComponent{position});
@@ -142,7 +142,7 @@ void AddTile(Engine& engine, TileType& type, ECSEngine::Point2D position,
     }
 }
 
-void ReadMap(Engine& engine, std::ifstream& file, std::unordered_map<char, TileType>& dictonary,
+void ReadMap(std::shared_ptr<SceneView<Components...>> scene, std::ifstream& file, std::unordered_map<char, TileType>& dictonary,
              ECSEngine::SpriteID spawnSprite, ECSEngine::Point2D spawnSize) {
     expectStr(file, "map");
     file >> std::ws;
@@ -175,7 +175,7 @@ void ReadMap(Engine& engine, std::ifstream& file, std::unordered_map<char, TileT
 
             if (symbol != '.') {
                 if (dictonary.contains(symbol)) {
-                    AddTile(engine, dictonary[symbol], position, spawnSprite, spawnSize);
+                    AddTile(scene, dictonary[symbol], position, spawnSprite, spawnSize);
                 } else {
                     throw std::runtime_error("Undefined tile \"" + std::string{symbol} + "\"");
                 }
@@ -185,7 +185,7 @@ void ReadMap(Engine& engine, std::ifstream& file, std::unordered_map<char, TileT
     }
 }
 
-void LoadMap(Engine& engine, const std::string& path, ECSEngine::SpriteID spawnSprite,
+void LoadMap(std::shared_ptr<SceneView<Components...>> scene, const std::string& path, ECSEngine::SpriteID spawnSprite,
              ECSEngine::Point2D spawnSize) {
     std::ifstream file(path);
 
@@ -193,8 +193,8 @@ void LoadMap(Engine& engine, const std::string& path, ECSEngine::SpriteID spawnS
         throw std::runtime_error("Could not open map \"" + path + "\"");
     }
 
-    std::unordered_map<char, TileType> dictonary = ReadDictionary(engine, file);
-    ReadMap(engine, file, dictonary, spawnSprite, spawnSize);
+    std::unordered_map<char, TileType> dictonary = ReadDictionary(scene, file);
+    ReadMap(scene, file, dictonary, spawnSprite, spawnSize);
 
     if (!file.eof()) {
         throw std::runtime_error("Expected end of file");
