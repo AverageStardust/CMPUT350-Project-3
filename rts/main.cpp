@@ -13,8 +13,8 @@ int main(int argc, char* argv[]) {
 
     // Set up engine with scenes
     Engine engine(1024, 768, "ECS Engine");
-    auto mainScene = engine.MakeScene();
-    engine.AddScene(mainScene);
+    engine.AddScene(engine.MakeScene());
+    engine.InitNewScenes();
 
     // Load sounds
     auto& som = engine.GetSoundManager();
@@ -27,7 +27,7 @@ int main(int argc, char* argv[]) {
     ECSEngine::SoundID dashSound = som.RegisterSound(resourcePath("laserLarge_000.ogg"));
 
     // Managers
-    auto& em = mainScene->GetEntityManager();
+    auto& em = engine.GetScene()->GetEntityManager();
     auto& sp = engine.GetSpriteManager();
 
     // Load maps
@@ -84,7 +84,7 @@ int main(int argc, char* argv[]) {
     em.AddComponent(camera, ECSEngine::CameraShake{});
 
     // Add all systems
-    auto& sm = mainScene->GetSystemManager();
+    auto& sm = engine.GetScene()->GetSystemManager();
     sm.AddSystem(std::make_unique<ECSEngine::InputSystem<COMPONENTS>>());
     sm.AddSystem(std::make_unique<ECSEngine::GravitySystem<COMPONENTS>>());
     sm.AddSystem(std::make_unique<ECSEngine::MovementSystem<COMPONENTS>>());

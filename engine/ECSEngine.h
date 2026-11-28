@@ -51,14 +51,10 @@ public:
             window->clear(sf::Color::Black);
 
             // add new scenes
-            for (std::shared_ptr<SceneView<Components...>> scene : mNewScenes) {
-                mScenes.push_back(scene);
-            }
-            mNewScenes.clear();
+            InitNewScenes();
 
             // run scenes
             for (std::shared_ptr<SceneView<Components...>> scene : mScenes) {
-                activeScene = scene;
                 if (scene->DoOneFrame(this) == kSceneDone) { window->close(); }
             }
 
@@ -95,6 +91,12 @@ public:
 
 	void PopScene() { mScenes.pop_back(); }
 
+    void InitNewScenes() {
+        for (std::shared_ptr<SceneView<Components...>> newScene : mNewScenes) {
+                mScenes.push_back(newScene);
+            }
+            if (mNewScenes.size() > 0) { mNewScenes.clear(); }
+    }
 
 private:
     WindowManager mWindowManager;
