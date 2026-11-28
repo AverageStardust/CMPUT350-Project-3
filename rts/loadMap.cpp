@@ -60,6 +60,7 @@ std::ifstream& ReadRect(std::ifstream& os, ECSEngine::Rect& rect) {
     return os;
 }
 
+template <typename... Components>
 bool ReadDictionaryLine(std::shared_ptr<SceneView<Components...>> scene, std::ifstream& file, int dictionaryType,
                         std::unordered_map<char, TileType>& dictionary) {
     std::string symbolStr;
@@ -96,6 +97,7 @@ bool ReadDictionaryLine(std::shared_ptr<SceneView<Components...>> scene, std::if
     return true;
 }
 
+template <typename... Components>
 std::unordered_map<char, TileType> ReadDictionary(std::shared_ptr<SceneView<Components...>> scene, std::ifstream& file) {
     int dictionaryType;
 
@@ -113,6 +115,7 @@ std::unordered_map<char, TileType> ReadDictionary(std::shared_ptr<SceneView<Comp
     return dictionary;
 }
 
+template <typename... Components>
 void AddTile(std::shared_ptr<SceneView<Components...>> scene, TileType& type, ECSEngine::Point2D position,
              ECSEngine::SpriteID spawnSprite, ECSEngine::Point2D spawnSize) {
     ECSEngine::EntityManager<COMPONENTS>& entityManager = scene->GetEntityManager();
@@ -142,6 +145,7 @@ void AddTile(std::shared_ptr<SceneView<Components...>> scene, TileType& type, EC
     }
 }
 
+template <typename... Components>
 void ReadMap(std::shared_ptr<SceneView<Components...>> scene, std::ifstream& file, std::unordered_map<char, TileType>& dictonary,
              ECSEngine::SpriteID spawnSprite, ECSEngine::Point2D spawnSize) {
     expectStr(file, "map");
@@ -185,6 +189,7 @@ void ReadMap(std::shared_ptr<SceneView<Components...>> scene, std::ifstream& fil
     }
 }
 
+template <typename... Components>
 void LoadMap(std::shared_ptr<SceneView<Components...>> scene, const std::string& path, ECSEngine::SpriteID spawnSprite,
              ECSEngine::Point2D spawnSize) {
     std::ifstream file(path);

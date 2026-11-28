@@ -13,7 +13,7 @@ int main(int argc, char* argv[]) {
 
     // Set up engine with scenes
     Engine engine(1024, 768, "ECS Engine");
-    std::shared_ptr<ECSScene<Components...>> mainScene = engine.MakeScene();
+    auto mainScene = engine.MakeScene();
 
     // Load sounds
     auto& som = mainScene->GetSoundManager();

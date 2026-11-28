@@ -2,6 +2,7 @@
 
 #include <cstdlib>
 
+#include "Scene.h"
 #include "CollisionComponent.h"
 #include "EntityManager.h"
 #include "InputManager.h"
@@ -22,6 +23,10 @@ class EngineView {
 public:
     virtual WindowManager& GetWindowManager() = 0;
     virtual InputManager& GetInputManager() = 0;
+
+    virtual std::shared_ptr<SceneView<Components...>> GetScene() = 0;
+    virtual std::shared_ptr<SceneView<Components...>> MakeScene() = 0;
+    virtual void AddScene(std::shared_ptr<SceneView<Components...>> scene) = 0;
 };
 
 template <typename... Components>
@@ -38,19 +43,21 @@ public:
             // clear background
             window->clear(sf::Color::Black);
 
+            // add new scenes
+            for (std::shared_ptr<SceneView<Components...>> scene : mNewScenes) {
+                mScenes.push_back(scene);
+            }
+            mNewScenes.clear();
+
             // run scenes
-            for (SceneView scene : mScenes) {
-                if (scene.DoOneFrame(this) == kSceneDone) { window->close(); }
+            for (std::shared_ptr<SceneView<Components...>> scene : mScenes) {
+                if (scene->DoOneFrame(this) == kSceneDone) { window->close(); }
             }
 
             // display window
             window->display();
         }
     };
-
-    SoundManager& GetSoundManager() override { return mSoundManager; }
-
-    SpriteManager& GetSpriteManager() override { return mSpriteManager; }
 
     WindowManager& GetWindowManager() override { return mWindowManager; }
 
@@ -71,28 +78,10 @@ public:
 
 
 private:
-    void DebugDraw() {
-        // draw entities (temperary for testings)
-        for (Entity entity : mEntityManager) {
-            if (entity.template HasComponent<LocationComponent>() &&
-                entity.template HasComponent<CollisionComponent>()) {
-                LocationComponent& location =
-                    mEntityManager.template GetComponent<LocationComponent>(entity);
-                CollisionComponent& collision =
-                    mEntityManager.template GetComponent<CollisionComponent>(entity);
-
-                Rect rect = collision.localBounds + location.loc;
-
-                mWindowManager.DebugFrameRect(rect, 255, 0, 0, 255);
-                mWindowManager.DebugFrameRect(Rect{location.loc - 2, location.loc + 2}, 0, 255, 0,
-                                              255);
-            }
-        }
-    };
-
     WindowManager mWindowManager;
     InputManager mInputManager;
-    std::vector<ECSScene> mScenes;
+    std::vector<std::shared_ptr<SceneView<Components...>>> mScenes;
+    std::vector<std::shared_ptr<SceneView<Components...>>> mNewScenes;
 };
 
 }  // namespace ECSEngine

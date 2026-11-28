@@ -24,9 +24,13 @@ enum tSceneReturn {
 template <typename... Components>
 class SceneView {
 public:
+	virtual SoundManager& GetSoundManager() = 0;
+	virtual SpriteManager& GetSpriteManager() = 0;
 	virtual EntityManager<Components...> &GetEntityManager() = 0;
 	virtual WindowManager &GetWindowManager() = 0;
 	virtual SystemManager<Components...> &GetSystemManager() = 0;
+	virtual InputManager& GetInputManager() = 0;
+
 	virtual tSceneReturn DoOneFrame(EngineView<Components...> *engine) = 0;
 };
 
