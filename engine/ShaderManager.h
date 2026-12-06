@@ -1,0 +1,25 @@
+#pragma once
+
+#include <unordered_map>
+
+#include "MathUtil.h"
+#include "Storage.h"
+#include <SFML/Graphics/Shader.hpp>
+
+namespace ECSEngine {
+
+using ShaderID = size_t;
+
+class ShaderManager {
+public:
+	ShaderManager() = default;
+	~ShaderManager() = default;
+	[[nodiscard]] ShaderID RegisterShader(const std::string &shaderPath);
+	std::shared_ptr<sf::Shader> GetShader(ShaderID id);
+
+    Storage<std::shared_ptr<sf::Shader>> managedShaders;
+
+private:
+};
+
+}  // namespace ECSEngine

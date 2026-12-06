@@ -58,6 +58,7 @@ set(ECS_MANAGER_FILES
     SpriteManager.h SpriteManager.cpp
     SystemManager.h
     WindowManager.h WindowManager.cpp
+    ShaderManager.h ShaderManager.cpp
 )
 
 add_library(ECS STATIC
