@@ -5,7 +5,7 @@
 #include "EntityManager.h"
 #include "LocationComponent.h"
 #include "MathUtil.h"
-#include "SystemManager.h"
+#include "System.h"
 #include "WindowManager.h"
 #include <SFML/Graphics/Sprite.hpp>
 #include <SFML/Graphics/Texture.hpp>

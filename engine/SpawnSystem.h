@@ -8,7 +8,7 @@
 #include "MathUtil.h"
 #include "SpawnComponent.h"
 #include "SpriteComponent.h"
-#include "SystemManager.h"
+#include "System.h"
 
 namespace ECSEngine {
 

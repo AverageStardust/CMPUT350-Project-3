@@ -2,7 +2,7 @@
 
 #include <string>
 
-#include "SystemManager.h"
+#include "System.h"
 #include "EntityManager.h"
 #include "CollisionComponent.h"
 #include "LocationComponent.h"

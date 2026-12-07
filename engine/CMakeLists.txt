@@ -41,6 +41,7 @@ set(ECS_COMPONENT_FILES
 )
 
 set(ECS_SYSTEM_FILES
+    System.h
     CameraSystem.h
     ScoreSystem.h
     SpriteSystem.h

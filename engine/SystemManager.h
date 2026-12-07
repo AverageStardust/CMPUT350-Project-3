@@ -1,35 +1,23 @@
 #pragma once
 
 #include <iostream>
-#include <memory>
-#include <string>
 #include <vector>
+
+#include "System.h"
+#include "SpriteSystem.h"
 // #include "ECSEngine.h"
 
 namespace ECSEngine {
 
-enum tSystemReturn { kContinue, kExit };
-
-template <typename... Components>
-class EngineView;
-
-template <typename... Components>
-class System {
-public:
-    virtual ~System() = default;
-    virtual tSystemReturn Run(EngineView<Components...>* engine) = 0;
-    virtual const std::string& GetName() const = 0;
-};
-
 template <typename... Components>
 class SystemManager {
 public:
-    bool Run(EngineView<Components...>* engine) {
+    bool Run(EngineView<Components...>* engine, bool isActive) {
         for (auto& system : mSystems) {
-            if (system->Run(engine) == kExit)  // system wants to exit
-            {
-                std::cout << system->GetName() << " requested exit from system manager\n";
-                return false;
+            if (isActive || typeid(*system) == typeid(SpriteSystem<Components...>)) {
+                if (system->Run(engine) == kExit) {
+                    return false;
+                }
             }
         }
         return true;

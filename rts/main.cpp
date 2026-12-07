@@ -96,6 +96,39 @@ int main(int argc, char* argv[]) {
     sm.AddSystem(std::make_unique<ECSEngine::SpawnSystem<COMPONENTS>>());
 
 
+
+    // Create the title scene
+    engine.AddScene(engine.MakeScene());
+    engine.InitNewScenes();
+
+    // Managers
+    auto& emTitle = engine.GetScene()->GetEntityManager();
+    auto& spTitle = engine.GetSpriteManager();
+
+    // Load sprites
+    std::string titleSheet = resourcePath("titlePage.png");
+    ECSEngine::SpriteID titleSprite = spTitle.RegisterSprite(titleSheet, {0, 0, 1024, 768});
+    ECSEngine::SpriteID instructionSprite = spTitle.RegisterSprite(titleSheet, {0, 768, 918, 113});
+
+    // Create entities
+    ECSEngine::EntityID titleBG = emTitle.CreateEntity();
+    emTitle.AddComponent(titleBG, ECSEngine::SpriteComponent{
+                                .spriteID = titleSprite, .offset = {0, 0}, .worldSpace = false});
+    emTitle.AddComponent(titleBG, ECSEngine::InputComponent(idleSprite, walk1Sprite, walk2Sprite,
+                                                      jumpSprite, fallSprite, dashSprite, footstepSound, landingSound, jumpSound, jumpHighSound, dashSound, 1));
+
+    ECSEngine::EntityID titleInstruction = emTitle.CreateEntity();
+    emTitle.AddComponent(titleInstruction, ECSEngine::SpriteComponent{
+                                .spriteID = instructionSprite, .offset = {53, 576}, .worldSpace = false});
+
+    // Add all systems
+    auto& smTitle = engine.GetScene()->GetSystemManager();
+    smTitle.AddSystem(std::make_unique<ECSEngine::InputSystem<COMPONENTS>>());
+    smTitle.AddSystem(std::make_unique<ECSEngine::SpriteSystem<COMPONENTS>>());
+    smTitle.AddSystem(std::make_unique<ECSEngine::InputSystemMenu<COMPONENTS>>());
+
+
+
     engine.Run();
     return 0;
 }

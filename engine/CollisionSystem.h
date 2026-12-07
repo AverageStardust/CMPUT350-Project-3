@@ -10,7 +10,7 @@
 #include "LocationComponent.h"
 #include "MathUtil.h"
 #include "ScoreComponent.h"
-#include "SystemManager.h"
+#include "System.h"
 
 namespace ECSEngine {
 

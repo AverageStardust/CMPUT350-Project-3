@@ -29,7 +29,7 @@ public:
 	virtual SystemManager<Components...> &GetSystemManager() = 0;
 	virtual InputManager& GetInputManager() = 0;
 
-	virtual tSceneReturn DoOneFrame(EngineView<Components...> *engine) = 0;
+	virtual tSceneReturn DoOneFrame(EngineView<Components...> *engine, bool isActive) = 0;
 };
 
 template <typename... Components>
@@ -48,21 +48,14 @@ public:
     InputManager& GetInputManager() override { return mInputManager; }
 
 
-	[[nodiscard]] tSceneReturn DoOneFrame(EngineView<Components...> *engine) override
+	[[nodiscard]] tSceneReturn DoOneFrame(EngineView<Components...> *engine, bool isActive) override
 	{
-		if (mSystemManager.Run(engine) != kExit) { 
-			std::cout << "found it";
-			return kSceneDone; }
+		if (mSystemManager.Run(engine, isActive) != kExit) { return kSceneDone; }
 
 		std::shared_ptr<sf::RenderWindow> window = mWindowManager.GetWindow();
 
 		if (mInputManager.KeyJustPressed(Key::Grave)) {
 			debug = !debug;
-		}
-
-		// run systems
-		if (!mSystemManager.Run(engine)) {
-			return kSceneDone;
 		}
 
 		if (debug) {

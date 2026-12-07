@@ -11,7 +11,7 @@
 #include "LocationComponent.h"
 #include "SoundManager.h"
 #include "SpriteComponent.h"
-#include "SystemManager.h"
+#include "System.h"
 
 namespace ECSEngine {
 
@@ -42,6 +42,9 @@ const int kDownKey = Key::Down;
 const int kUpKey = Key::Up;
 const int kJumpKey = Key::Z;
 const int kDashKey = Key::C;
+
+const int menuKey = Key::Space;
+const int pauseKey = Key::Tab;
 
 template <typename... Components>
 class InputSystem : public System<Components...> {
@@ -287,6 +290,33 @@ public:
             }
         }
 
+        return kContinue;
+    }
+};
+
+
+template <typename... Components>
+class InputSystemMenu : public System<Components...> {
+public:
+    const std::string& GetName() const override {
+        static std::string name("InputSystemMenu");
+        return name;
+    }
+
+    tSystemReturn Run(EngineView<Components...>* engine) override {
+        InputManager& im = engine->GetInputManager();
+        EntityManager<Components...>& em = engine->GetEntityManager();
+        auto& inputStore = em.template GetComponentStorage<InputComponent>();
+
+        for (auto& inputPair : inputStore) {
+            Entity<Components...>& entity = em.GetEntity(inputPair.first);
+
+            if (entity.template HasComponent<InputComponent>()) {
+                if (im.KeyIsDown(menuKey)) {
+                    return kExit;
+                }
+            }
+        }
         return kContinue;
     }
 };

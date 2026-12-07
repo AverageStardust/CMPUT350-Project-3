@@ -5,7 +5,7 @@
 #include "CollisionComponent.h"
 #include "EntityManager.h"
 #include "LocationComponent.h"
-#include "SystemManager.h"
+#include "System.h"
 #include "WindowManager.h"
 
 namespace ECSEngine {

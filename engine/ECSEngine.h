@@ -56,10 +56,15 @@ public:
             // add new scenes
             InitNewScenes();
 
-            // run scenes
+            // Run scenes
+            bool isCurScene = false;
             for (std::shared_ptr<SceneView<Components...>> scene : mScenes) {
                 activeScene = scene;
-                if (scene->DoOneFrame(this) == kSceneDone) { window->close(); }
+                if (scene == GetScene()) { isCurScene = true; }
+                if (scene->DoOneFrame(this, isCurScene) == kSceneDone) {
+                    PopScene();
+                    if (mScenes.size() < 1) { window->close(); }
+                }
             }
 
             // display window

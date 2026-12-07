@@ -8,7 +8,7 @@
 #include "MathUtil.h"
 #include "ScoreComponent.h"
 #include "SpriteComponent.h"
-#include "SystemManager.h"
+#include "System.h"
 
 namespace ECSEngine {
 
