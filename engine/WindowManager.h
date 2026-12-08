@@ -11,7 +11,6 @@ const unsigned int FRAMES_PER_SECOND = 60;
 
 class WindowManager {
 public:
-    WindowManager(unsigned int width, unsigned int height, const std::string& title);
     WindowManager(std::shared_ptr<sf::RenderWindow> window);
     ~WindowManager() = default;
     std::shared_ptr<sf::RenderWindow> GetWindow() const;

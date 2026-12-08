@@ -8,6 +8,7 @@
 #include "Keyboard.h"
 #include "LocationComponent.h"
 #include "MathUtil.h"
+#include "SFML/Graphics/RenderWindow.hpp"
 #include "SoundManager.h"
 #include "SpriteManager.h"
 #include "SystemManager.h"
@@ -17,57 +18,50 @@
 
 namespace ECSEngine {
 
-enum tSceneReturn {
-	kSceneContinue, kSceneDone
-};
+enum tSceneReturn { kSceneContinue, kSceneDone };
 
 template <typename... Components>
 class SceneView {
 public:
-	virtual EntityManager<Components...> &GetEntityManager() = 0;
-	virtual WindowManager &GetWindowManager() = 0;
-	virtual SystemManager<Components...> &GetSystemManager() = 0;
+    virtual EntityManager<Components...>& GetEntityManager() = 0;
+    virtual WindowManager& GetWindowManager() = 0;
+    virtual SystemManager<Components...>& GetSystemManager() = 0;
 
-	virtual tSceneReturn DoOneFrame(EngineView<Components...> *engine, bool isActive) = 0;
+    virtual tSceneReturn DoOneFrame(EngineView<Components...>* engine, bool isActive) = 0;
+
+    bool debug = false;
 };
 
 template <typename... Components>
-class ECSScene : public SceneView<Components...>
-{
+class ECSScene : public SceneView<Components...> {
 public:
-	ECSScene(WindowManager window, InputManager input) : mWindowManager(window), mInputManager(input) {};
+    ECSScene(std::shared_ptr<sf::RenderWindow> window) : mWindowManager(window) {};
     ~ECSScene() {};
 
     EntityManager<Components...>& GetEntityManager() override { return mEntityManager; }
-
     WindowManager& GetWindowManager() override { return mWindowManager; }
-
     SystemManager<Components...>& GetSystemManager() { return mSystemManager; }
 
+    [[nodiscard]] tSceneReturn DoOneFrame(EngineView<Components...>* engine,
+                                          bool isActive) override {
+        if (mSystemManager.Run(engine, isActive) != kExit) {
+            return kSceneDone;
+        }
 
-	[[nodiscard]] tSceneReturn DoOneFrame(EngineView<Components...> *engine, bool isActive) override
-	{
-		if (mSystemManager.Run(engine, isActive) != kExit) { return kSceneDone; }
+        std::shared_ptr<sf::RenderWindow> window = mWindowManager.GetWindow();
 
-		std::shared_ptr<sf::RenderWindow> window = mWindowManager.GetWindow();
+        if (this->debug) {
+            DebugDraw();
+        }
 
-		if (mInputManager.KeyJustPressed(Key::Grave)) {
-			debug = !debug;
-		}
-
-		if (debug) {
-			DebugDraw();
-		}
-
-		return kSceneContinue;
-	}
+        return kSceneContinue;
+    }
 
 private:
-	template <typename... T>
-	friend class ECSEngine;
-	ECSScene(WindowManager &windowManager) :mWindowManager(windowManager.GetWindow()) {}
+    template <typename... T>
+    friend class ECSEngine;
 
-	void DebugDraw() {
+    void DebugDraw() {
         // draw entities (temperary for testings)
         for (Entity entity : mEntityManager) {
             if (entity.template HasComponent<LocationComponent>() &&
@@ -86,12 +80,9 @@ private:
         }
     };
 
-	EntityManager<Components...> mEntityManager;
-	SystemManager<Components...> mSystemManager;
-	WindowManager mWindowManager;
-	InputManager mInputManager;
-
-	bool debug = false;
+    EntityManager<Components...> mEntityManager;
+    SystemManager<Components...> mSystemManager;
+    WindowManager mWindowManager;
 };
 
-} // namespace ECSEngine
+}  // namespace ECSEngine

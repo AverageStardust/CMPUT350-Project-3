@@ -8,11 +8,6 @@
 
 namespace ECSEngine {
 
-WindowManager::WindowManager(unsigned int width, unsigned int height, const std::string& title)
-    : mWindow(std::make_shared<sf::RenderWindow>(sf::VideoMode({width, height}), title)) {
-    mWindow->setFramerateLimit(FRAMES_PER_SECOND);
-}
-
 WindowManager::WindowManager(std::shared_ptr<sf::RenderWindow> window): mWindow(window) {
     mWindow->setFramerateLimit(FRAMES_PER_SECOND);
 }

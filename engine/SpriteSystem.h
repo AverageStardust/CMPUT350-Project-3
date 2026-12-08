@@ -84,18 +84,19 @@ public:
             verts[index + 5].texCoords = bounds.bottomRight.AsSfmlVectorF();
         }
 
-        ShaderManager& shm = engine->GetShaderManager();
+        //ShaderManager& shm = engine->GetShaderManager();
         std::shared_ptr<sf::RenderWindow> window = wm.GetWindow();
 
         sf::RenderStates states;
         states.texture = &sm.GetTexture();
 
-        for (auto pair : shaderVerts) {
-            if (pair.first != NullShader) {
-                states.shader = shm.GetShader(pair.first).get();
-            } else {
-                states.shader = NULL;
-            }
+        for (auto& pair : shaderVerts) {
+            // TODO: FIX
+            // if (pair.first != NullShader) {
+            //     states.shader = shm.GetShader(pair.first).get();
+            // } else {
+            //     states.shader = NULL;
+            // }
 
             window->draw(pair.second, states);
         }
