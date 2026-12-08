@@ -1,6 +1,7 @@
 #pragma once
 
 #include "MathUtil.h"
+#include "SFML/Graphics/RenderWindow.hpp"
 #include <SFML/Graphics.hpp>
 #include <SFML/Window.hpp>
 
@@ -11,6 +12,7 @@ const unsigned int FRAMES_PER_SECOND = 60;
 class WindowManager {
 public:
     WindowManager(unsigned int width, unsigned int height, const std::string& title);
+    WindowManager(std::shared_ptr<sf::RenderWindow> window);
     ~WindowManager() = default;
     std::shared_ptr<sf::RenderWindow> GetWindow() const;
     Point2D GetWindowSize() const;
@@ -30,9 +32,6 @@ public:
     Point2D WindowToWorld(const Point2D& pt) const;
     Point2D WorldDistanceToWindow(const Point2D& pt) const;
     Point2D WindowDistanceToWorld(const Point2D& pt) const;
-
-    void DrawSpriteWorld(sf::Sprite& sprite, Point2D position, bool flip = false);
-    void DrawSpriteWindow(sf::Sprite& sprite, Point2D position, float scale = 1, bool flip = false);
 
     void DebugDrawRect(const Rect& rect, int red, int green, int blue, int alpha = 255);
     void DebugFrameRect(const Rect& rect, int red, int green, int blue, int alpha = 255);

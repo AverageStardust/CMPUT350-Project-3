@@ -13,6 +13,10 @@ WindowManager::WindowManager(unsigned int width, unsigned int height, const std:
     mWindow->setFramerateLimit(FRAMES_PER_SECOND);
 }
 
+WindowManager::WindowManager(std::shared_ptr<sf::RenderWindow> window): mWindow(window) {
+    mWindow->setFramerateLimit(FRAMES_PER_SECOND);
+}
+
 std::shared_ptr<sf::RenderWindow> WindowManager::GetWindow() const { return mWindow; }
 
 Point2D WindowManager::GetWindowSize() const {
@@ -45,22 +49,6 @@ void WindowManager::DebugFrameRect(const Rect& rect, int red, int green, int blu
     sfRect.setOutlineThickness(std::max(1.0f, 1.0f / mWorldUnitsPerPixel));
 
     mWindow->draw(sfRect);
-}
-
-void WindowManager::DrawSpriteWorld(sf::Sprite& sprite, Point2D position, bool flip) {
-    DrawSpriteWindow(sprite, WorldToWindow(position), mWorldUnitsPerPixel, flip);
-}
-
-void WindowManager::DrawSpriteWindow(sf::Sprite& sprite, Point2D position, float scale, bool flip) {
-    if (flip) {
-        sprite.setPosition((position + Point2D{sprite.getLocalBounds().size.x / mWorldUnitsPerPixel, 0}).Round().AsSfmlVectorF());
-        sprite.setScale({-1.0f / scale, 1.0f / scale});
-    } else {
-        sprite.setPosition(position.Round().AsSfmlVectorF());
-        sprite.setScale({1.0f / scale, 1.0f / scale});
-    }
-
-    mWindow->draw(sprite);
 }
 
 Rect WindowManager::WindowToWorld(const Rect& rect) const {

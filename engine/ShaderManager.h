@@ -9,6 +9,7 @@
 namespace ECSEngine {
 
 using ShaderID = size_t;
+static constexpr ShaderID NullShader = NullTicket;
 
 class ShaderManager {
 public:

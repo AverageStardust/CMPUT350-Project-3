@@ -27,7 +27,6 @@ public:
 	virtual EntityManager<Components...> &GetEntityManager() = 0;
 	virtual WindowManager &GetWindowManager() = 0;
 	virtual SystemManager<Components...> &GetSystemManager() = 0;
-	virtual InputManager& GetInputManager() = 0;
 
 	virtual tSceneReturn DoOneFrame(EngineView<Components...> *engine, bool isActive) = 0;
 };
@@ -44,8 +43,6 @@ public:
     WindowManager& GetWindowManager() override { return mWindowManager; }
 
     SystemManager<Components...>& GetSystemManager() { return mSystemManager; }
-
-    InputManager& GetInputManager() override { return mInputManager; }
 
 
 	[[nodiscard]] tSceneReturn DoOneFrame(EngineView<Components...> *engine, bool isActive) override
@@ -64,7 +61,7 @@ public:
 
 		return kSceneContinue;
 	}
-	
+
 private:
 	template <typename... T>
 	friend class ECSEngine;

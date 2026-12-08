@@ -48,8 +48,8 @@ public:
                 }
 
                 SpriteComponent& spriteComp = em.template GetComponent<SpriteComponent>(digitID);
-                spriteComp.offset = scoreComp.offset + Point2D{i * scoreComp.spacing, 0};
                 spriteComp.spriteID = scoreComp.digitSpriteID[digitValue];
+                spriteComp.transform = Transform2D::Translation(scoreComp.offset + Point2D{i * scoreComp.spacing, 0});
             }
         }
 

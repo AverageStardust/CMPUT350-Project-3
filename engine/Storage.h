@@ -9,7 +9,7 @@
 namespace ECSEngine {
 
 using Ticket = uint64_t;
-static constexpr int64_t NullTicket = 0;
+static constexpr Ticket NullTicket = 0;
 
 // generic iterable slot map
 // uses 32-bits per ticket as an index, and the remaining 32-bits as a generation number

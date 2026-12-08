@@ -47,7 +47,8 @@ public:
 
                         em.AddComponent(spawnedID,
                                         SpriteComponent{.spriteID = spawnComp.spawnSpriteID,
-                                                        .offset = spawnComp.spawnSize / -2,
+                                                        .transform = Transform2D::Translation(
+                                                            spawnComp.spawnSize / -2),
                                                         .worldSpace = true});
 
                         em.AddComponent(spawnedID, CollisionComponent{

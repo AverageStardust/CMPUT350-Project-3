@@ -506,14 +506,16 @@ Transform2D Transform2D::Rotation(float angle) {
     return Transform2D(Matrix2(cosAngle, -sinAngle, sinAngle, cosAngle), {});
 }
 Transform2D Transform2D::Translation(Point2D offset) { return Transform2D({}, offset); }
-Transform2D Transform2D::Scale(float factor) { return Transform2D({factor, 0.0, 0.0, factor}, {}); }
+Transform2D Transform2D::Scale(Point2D factors) {
+    return Transform2D({factors.x, 0.0, 0.0, factors.y}, {});
+}
 
 Point2D Transform2D::operator*(const Point2D& vector) const { return basis * vector + origin; }
 Line Transform2D::operator*(const Line& line) const {
     return Line(*this * line.p1, *this * line.p2);
 }
 Circle Transform2D::operator*(const Circle& circle) const {
-    return Circle(circle.center, circle.radius * Scale());
+    return Circle(circle.center, circle.radius * Scale().x);
 }
 Quad Transform2D::operator*(const Rect& rect) const { return *this * Quad(rect); }
 Quad Transform2D::operator*(const Quad& quad) const {
@@ -525,7 +527,10 @@ Transform2D Transform2D::operator*(const Transform2D& other) const {
 }
 
 Transform2D Transform2D::Inverse() const { return Transform2D(basis.Inverse(), origin * -1); }
-float Transform2D::Scale() const { return std::hypotf(basis.cells[0], basis.cells[2]); }
+Point2D Transform2D::Scale() const {
+    return {std::hypotf(basis.cells[0], basis.cells[2]),
+            std::hypotf(basis.cells[1], basis.cells[3])};
+}
 Point2D Transform2D::Translation() const { return origin; }
 float Transform2D::Rotation() const { return std::atan2(basis.cells[2], basis.cells[0]); }
 

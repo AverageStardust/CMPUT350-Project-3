@@ -11,8 +11,8 @@
 namespace ECSEngine {
 
 using EntityID = Ticket;
-static constexpr size_t NullComponent = NullTicket;
-static constexpr size_t NullEntity = NullTicket;
+static constexpr Ticket NullComponent = NullTicket;
+static constexpr EntityID NullEntity = NullTicket;
 
 template <typename T>
 struct ComponentSlot {

@@ -9,6 +9,7 @@
 #include "InputManager.h"
 #include "Keyboard.h"
 #include "LocationComponent.h"
+#include "MathUtil.h"
 #include "SoundManager.h"
 #include "SpriteComponent.h"
 #include "System.h"
@@ -209,7 +210,7 @@ private:
             movementComp.velocity.x *= 1.0f - kGroundFriction;
         } else {
             movementComp.velocity.x *= 1.0f - kAirDrag;
-            if (movementComp.velocity.y < 0) { // only vertical drag going up
+            if (movementComp.velocity.y < 0) {  // only vertical drag going up
                 movementComp.velocity.y *= 1.0f - kAirDrag * 2;
             }
         }
@@ -219,7 +220,9 @@ private:
                          MovementComponent& movementComp, CollisionComponent& collisionComp,
                          SpriteComponent& spriteComp) {
         if (std::abs(movementComp.velocity.x) > 30) {
-            spriteComp.flip = movementComp.velocity.x < 0;
+            bool flip = movementComp.velocity.x < 0;
+            spriteComp.transform.basis.cells[0] = flip ? -1 : 1;
+            spriteComp.transform.origin.x = std::abs(spriteComp.transform.origin.x) * (flip ? 1 : -1);
         }
 
         if (collisionComp.onGround) {
@@ -293,7 +296,6 @@ public:
         return kContinue;
     }
 };
-
 
 template <typename... Components>
 class InputSystemMenu : public System<Components...> {

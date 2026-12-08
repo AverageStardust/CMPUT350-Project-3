@@ -13,15 +13,16 @@ using SpriteID = size_t;
 
 class SpriteManager {
 public:
-    SpriteManager() = default;
+    SpriteManager();
     ~SpriteManager() = default;
     [[nodiscard]] SpriteID RegisterSprite(const std::string& texturePath, const Rect& sourceRect);
-    sf::Sprite& GetSprite(SpriteID id);
-
-    std::unordered_map<std::string, sf::Texture> managedTextures;
-    Storage<sf::Sprite> managedSprites;
+    Rect& GetSprite(SpriteID id);
+    sf::Texture& GetTexture() { return mAtlas; }
 
 private:
+    uint mRowMinY = 0, mRowMaxY = 0, mColMinX = 0;
+    sf::Texture mAtlas = {};
+    Storage<Rect> mSprites = {};
 };
 
 }  // namespace ECSEngine

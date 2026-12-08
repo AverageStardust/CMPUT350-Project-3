@@ -207,7 +207,7 @@ struct Transform2D {
 
     static Transform2D Rotation(float angle);
     static Transform2D Translation(Point2D offset);
-    static Transform2D Scale(float factor);
+    static Transform2D Scale(Point2D factors);
 
     Point2D operator*(const Point2D& vector) const;
     Line operator*(const Line& line) const;
@@ -217,7 +217,7 @@ struct Transform2D {
     Transform2D operator*(const Transform2D& other) const;
 
     Transform2D Inverse() const;
-    float Scale() const;
+    Point2D Scale() const;
     Point2D Translation() const;
     float Rotation() const;
 };

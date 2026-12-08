@@ -1,9 +1,13 @@
 #pragma once
 
+#include <unordered_map>
+
 #include "Entity.h"
 #include "EntityManager.h"
 #include "LocationComponent.h"
 #include "MathUtil.h"
+#include "SFML/System/Vector2.hpp"
+#include "ShaderManager.h"
 #include "SpriteComponent.h"
 #include "SpriteManager.h"
 #include "System.h"
@@ -21,30 +25,79 @@ public:
         return name;
     }
 
+    sf::Vector2f TransformVertex(WindowManager& wm, SpriteComponent& spriteComp,
+                                 Transform2D transform, Point2D objectPoint) {
+        Point2D worldSpace = transform * objectPoint;
+
+        Point2D windowSpace;
+        if (spriteComp.worldSpace) {
+            windowSpace = wm.WorldToWindow(worldSpace);
+        } else {
+            windowSpace = worldSpace;
+        }
+
+        return windowSpace.Round().AsSfmlVectorF();
+    }
+
     tSystemReturn Run(EngineView<Components...>* engine) override {
         WindowManager& wm = engine->GetWindowManager();
         SpriteManager& sm = engine->GetSpriteManager();
-
         EntityManager<Components...>& em = engine->GetEntityManager();
+        auto& spriteStore = em.template GetComponentStorage<SpriteComponent>();
 
-        Storage<std::pair<EntityID, SpriteComponent>>& spriteStore =
-            em.template GetComponentStorage<SpriteComponent>();
+        std::unordered_map<ShaderID, sf::VertexArray> shaderVerts = {};
 
         for (std::pair<EntityID, SpriteComponent> pair : spriteStore) {
             EntityID entityID = pair.first;
             SpriteComponent& spriteComp = pair.second;
 
-            Point2D location = {};
+            Rect bounds = sm.GetSprite(spriteComp.spriteID);
+            ShaderID shaderId = spriteComp.shaderID;
+            Transform2D transform = spriteComp.transform;
+
             if (em.template HasComponent<LocationComponent>(entityID)) {
-                location = em.template GetComponent<LocationComponent>(entityID).loc;
+                Point2D location = em.template GetComponent<LocationComponent>(entityID).loc;
+                transform *= Transform2D::Translation(location);
             }
 
-            sf::Sprite sprite = sm.GetSprite(spriteComp.spriteID);
-            if (spriteComp.worldSpace) {
-                wm.DrawSpriteWorld(sprite, location + spriteComp.offset, spriteComp.flip);
-            } else {
-                wm.DrawSpriteWindow(sprite, location + spriteComp.offset, 1, spriteComp.flip);
+            if (!shaderVerts.contains(shaderId)) {
+                shaderVerts[shaderId] = sf::VertexArray{sf::PrimitiveType::Triangles};
             }
+            sf::VertexArray& verts = shaderVerts[shaderId];
+            size_t index = verts.getVertexCount();
+            verts.resize(index + 6);
+
+            verts[index + 0].position = TransformVertex(wm, spriteComp, transform, {0, 0});
+            verts[index + 1].position = TransformVertex(wm, spriteComp, transform, bounds.Size());
+            verts[index + 2].position =
+                TransformVertex(wm, spriteComp, transform, {bounds.Width(), 0});
+            verts[index + 3].position = TransformVertex(wm, spriteComp, transform, {0, 0});
+            verts[index + 4].position =
+                TransformVertex(wm, spriteComp, transform, {0, bounds.Height()});
+            verts[index + 5].position = TransformVertex(wm, spriteComp, transform, bounds.Size());
+
+            verts[index + 0].texCoords = bounds.topLeft.AsSfmlVectorF();
+            verts[index + 1].texCoords = bounds.bottomRight.AsSfmlVectorF();
+            verts[index + 2].texCoords = {bounds.bottomRight.x, bounds.topLeft.y};
+            verts[index + 3].texCoords = bounds.topLeft.AsSfmlVectorF();
+            verts[index + 4].texCoords = {bounds.topLeft.x, bounds.bottomRight.y};
+            verts[index + 5].texCoords = bounds.bottomRight.AsSfmlVectorF();
+        }
+
+        ShaderManager& shm = engine->GetShaderManager();
+        std::shared_ptr<sf::RenderWindow> window = wm.GetWindow();
+
+        sf::RenderStates states;
+        states.texture = &sm.GetTexture();
+
+        for (auto pair : shaderVerts) {
+            if (pair.first != NullShader) {
+                states.shader = shm.GetShader(pair.first).get();
+            } else {
+                states.shader = NULL;
+            }
+
+            window->draw(pair.second, states);
         }
 
         return kContinue;

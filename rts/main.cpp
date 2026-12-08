@@ -2,6 +2,7 @@
 
 #include "CameraComponent.h"
 #include "Entity.h"
+#include "MathUtil.h"
 #include "ScoreComponent.h"
 #include "SoundManager.h"
 #include "loadMap.h"
@@ -62,7 +63,7 @@ int main(int argc, char* argv[]) {
         player, ECSEngine::CollisionComponent{.localBounds = ECSEngine::Rect(-22, -70, 44, 70)});
 
     em.AddComponent(player, ECSEngine::SpriteComponent{
-                                .spriteID = idleSprite, .offset = {-64, -128}, .worldSpace = true});
+                                .spriteID = idleSprite, .transform = ECSEngine::Transform2D::Translation({-64, -128}), .worldSpace = true});
 
     // Setup score component
     ECSEngine::ScoreComponent scoreComp = {};
@@ -113,13 +114,13 @@ int main(int argc, char* argv[]) {
     // Create entities
     ECSEngine::EntityID titleBG = emTitle.CreateEntity();
     emTitle.AddComponent(titleBG, ECSEngine::SpriteComponent{
-                                .spriteID = titleSprite, .offset = {0, 0}, .worldSpace = false});
+                                .spriteID = titleSprite, .worldSpace = false});
     emTitle.AddComponent(titleBG, ECSEngine::InputComponent(idleSprite, walk1Sprite, walk2Sprite,
                                                       jumpSprite, fallSprite, dashSprite, footstepSound, landingSound, jumpSound, jumpHighSound, dashSound, 1));
 
     ECSEngine::EntityID titleInstruction = emTitle.CreateEntity();
     emTitle.AddComponent(titleInstruction, ECSEngine::SpriteComponent{
-                                .spriteID = instructionSprite, .offset = {53, 576}, .worldSpace = false});
+                                .spriteID = instructionSprite, .transform = ECSEngine::Transform2D::Translation({53, 576}), .worldSpace = false});
 
     // Add all systems
     auto& smTitle = engine.GetScene()->GetSystemManager();
