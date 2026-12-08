@@ -36,6 +36,8 @@ public:
     void DebugFrameRect(const Rect& rect, int red, int green, int blue, int alpha = 255);
     void DebugText(const std::string &str, int pixelSize, Point2D p, sf::Color c);
 
+    float runtime = 0;
+
 private:
     std::shared_ptr<sf::Font> mFont;
     std::shared_ptr<sf::RenderWindow> mWindow;

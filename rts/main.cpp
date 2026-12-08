@@ -7,6 +7,7 @@
 #include "Entity.h"
 #include "MathUtil.h"
 #include "ScoreComponent.h"
+#include "ShaderManager.h"
 #include "SoundManager.h"
 #include "loadMap.h"
 #include "resource.h"
@@ -33,6 +34,10 @@ int main(int argc, char* argv[]) {
 
     engine.AddScene(engine.MakeScene());
 
+
+    auto& shm = engine.GetShaderManager();
+    ECSEngine::ShaderID sparkleShader = shm.RegisterShader("", resourcePath("sparkle.frag"));
+
     // Load sounds
     auto& som = engine.GetSoundManager();
     ECSEngine::SoundID footstepSound = som.RegisterSound(resourcePath("footstep_grass_003.ogg"));
@@ -50,7 +55,7 @@ int main(int argc, char* argv[]) {
     ECSEngine::SpriteID spawnerSprite = sp.RegisterSprite(
         resourcePath("spritesheet-tiles-default.png"), {10 * 64 + 12, 5 * 64 + 12, 40, 40});
 
-    LoadMap(engine, resourcePath("world.map"), spawnerSprite, {40, 40});
+    LoadMap(engine, resourcePath("world.map"), spawnerSprite, sparkleShader, {40, 40});
 
     // Load sprites
     std::string characterSheet = resourcePath("spritesheet-characters-default.png");
@@ -116,9 +121,9 @@ int main(int argc, char* argv[]) {
     sm.AddSystem(std::make_unique<ECSEngine::MovementSystem<COMPONENTS>>());
     sm.AddSystem(std::make_unique<ECSEngine::CollisionLateSystem<COMPONENTS>>());
     sm.AddSystem(std::make_unique<ECSEngine::CollisionSystem<COMPONENTS>>());
-    sm.AddSystem(std::make_unique<ECSEngine::ScoreSystem<COMPONENTS>>());
     sm.AddSystem(std::make_unique<ECSEngine::CameraSystem<COMPONENTS>>());
     sm.AddSystem(std::make_unique<ECSEngine::SpriteSystem<COMPONENTS>>());
+    sm.AddSystem(std::make_unique<ECSEngine::ScoreSystem<COMPONENTS>>());
     sm.AddSystem(std::make_unique<ECSEngine::SpawnSystem<COMPONENTS>>());
 
 

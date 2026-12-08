@@ -59,6 +59,8 @@ public:
             DebugDraw();
         }
 
+        mWindowManager.runtime += 1.0f / FRAMES_PER_SECOND;
+
         return kSceneContinue;
     }
 

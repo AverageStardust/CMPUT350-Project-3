@@ -7,6 +7,7 @@
 #include "EntityManager.h"
 #include "LocationComponent.h"
 #include "MathUtil.h"
+#include "SFML/Graphics/Shader.hpp"
 #include "SFML/System/Vector2.hpp"
 #include "ShaderManager.h"
 #include "SpriteComponent.h"
@@ -107,7 +108,9 @@ public:
 
         for (auto& pair : shaderVerts) {
             if (pair.first != NullShader) {
-                states.shader = shm.GetShader(pair.first).get();
+                sf::Shader* shader = shm.GetShader(pair.first).get();
+                shader->setUniform("time", wm.runtime);
+                states.shader = shader;
             } else {
                 states.shader = NULL;
             }

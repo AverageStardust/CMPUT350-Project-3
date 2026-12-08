@@ -1,6 +1,7 @@
 #pragma once
 
 #include "MathUtil.h"
+#include "ShaderManager.h"
 #include "SpriteManager.h"
 
 namespace ECSEngine {
@@ -10,6 +11,7 @@ namespace ECSEngine {
 class SpawnComponent {
 public:
     SpriteID spawnSpriteID;
+    ShaderID spawnShaderID;
     Point2D spawnSize;
     int timeToNextSpawn;
     int timeBetweenSpawns;  // in frames

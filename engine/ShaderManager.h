@@ -15,7 +15,7 @@ class ShaderManager {
 public:
 	ShaderManager() = default;
 	~ShaderManager() = default;
-	[[nodiscard]] ShaderID RegisterShader(const std::string &shaderPath);
+	[[nodiscard]] ShaderID RegisterShader(const std::string& vertPath, const std::string& fragPath);
 	std::shared_ptr<sf::Shader> GetShader(ShaderID id);
 
     Storage<std::shared_ptr<sf::Shader>> managedShaders;

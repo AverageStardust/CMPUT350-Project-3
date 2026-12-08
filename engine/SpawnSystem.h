@@ -62,6 +62,7 @@ public:
 
                         em.AddComponent(spawnedID,
                                         SpriteComponent{.spriteID = spawnComp.spawnSpriteID,
+                                                        .shaderID = spawnComp.spawnShaderID,
                                                         .transform = Transform2D::Translation(
                                                             spawnComp.spawnSize / -2),
                                                         .worldSpace = true});
