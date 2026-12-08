@@ -40,6 +40,8 @@ public:
     virtual std::shared_ptr<SceneView<Components...>> GetScene(int n) = 0;
     virtual std::shared_ptr<SceneView<Components...>> MakeScene() = 0;
     virtual void AddScene(std::shared_ptr<SceneView<Components...>> scene) = 0;
+
+    virtual void AddPause() = 0;
 };
 
 template <typename... Components>
@@ -135,6 +137,10 @@ public:
 
     std::shared_ptr<SceneView<Components...>> GetActive() { return activeScene; }
 
+    void SetPause(std::shared_ptr<SceneView<Components...>> pause) { pauseScene = pause; } 
+    void PopPause() { mNewScenes.pop_back(); }
+    void AddPause() { AddScene(pauseScene); }
+
 private:
     std::shared_ptr<sf::RenderWindow> mWindow;
     SpriteManager mSpriteManager;
@@ -144,6 +150,7 @@ private:
     std::vector<std::shared_ptr<SceneView<Components...>>> mNewScenes;
 
     std::shared_ptr<SceneView<Components...>> activeScene;
+    std::shared_ptr<SceneView<Components...>> pauseScene;
 };
 
 }  // namespace ECSEngine

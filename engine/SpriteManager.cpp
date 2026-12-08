@@ -5,7 +5,7 @@
 
 namespace ECSEngine {
 
-const int ATLAS_SIZE = 2048;
+const int ATLAS_SIZE = 4096;
 
 SpriteManager::SpriteManager() { mAtlas = sf::Texture({ATLAS_SIZE, ATLAS_SIZE}, false); }
 

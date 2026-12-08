@@ -93,6 +93,18 @@ int main(int argc, char* argv[]) {
     ECSEngine::EntityID score = em.CreateEntity();
     em.AddComponent(score, scoreComp);
 
+    // Add pause instruction
+    std::string titleSheet = resourcePath("titlePage.png");
+    ECSEngine::SpriteID inGameInstructionSprite = sp.RegisterSprite(titleSheet, {918, 768, 240, 30});
+
+    ECSEngine::EntityID inGameInstruction = em.CreateEntity();
+    em.AddComponent(
+        inGameInstruction,
+        ECSEngine::SpriteComponent{.spriteID = inGameInstructionSprite,
+                                   .transform = ECSEngine::Transform2D::Translation({780, 10}),
+                                   .worldSpace = false});
+
+
     // Setup Camera
     ECSEngine::EntityID camera = em.CreateEntity();
     em.AddComponent(camera, ECSEngine::CameraComponent{.position = playerStartPos,
@@ -115,17 +127,17 @@ int main(int argc, char* argv[]) {
     sm.AddSystem(std::make_unique<ECSEngine::SpriteSystem<COMPONENTS>>());
     sm.AddSystem(std::make_unique<ECSEngine::SpawnSystem<COMPONENTS>>());
 
-    // Create the title scene
+
+
+    // Create the title scene ---------------------------------------------------------------------------------
     engine.AddScene(engine.MakeScene());
 
     // Managers
     auto& emTitle = engine.GetScene()->GetEntityManager();
-    auto& spTitle = engine.GetSpriteManager();
 
     // Load sprites
-    std::string titleSheet = resourcePath("titlePage.png");
-    ECSEngine::SpriteID titleSprite = spTitle.RegisterSprite(titleSheet, {0, 0, 1024, 768});
-    ECSEngine::SpriteID instructionSprite = spTitle.RegisterSprite(titleSheet, {0, 768, 918, 113});
+    ECSEngine::SpriteID titleSprite = sp.RegisterSprite(titleSheet, {0, 0, 1024, 768});
+    ECSEngine::SpriteID instructionSprite = sp.RegisterSprite(titleSheet, {0, 768, 918, 113});
 
     // Create entities
     ECSEngine::EntityID titleBG = emTitle.CreateEntity();
@@ -145,9 +157,44 @@ int main(int argc, char* argv[]) {
 
     // Add all systems
     auto& smTitle = engine.GetScene()->GetSystemManager();
-    smTitle.AddSystem(std::make_unique<ECSEngine::InputSystem<COMPONENTS>>());
     smTitle.AddSystem(std::make_unique<ECSEngine::SpriteSystem<COMPONENTS>>());
     smTitle.AddSystem(std::make_unique<ECSEngine::InputSystemMenu<COMPONENTS>>());
+
+
+
+    // Create the pause scene ---------------------------------------------------------------------------------
+    engine.AddScene(engine.MakeScene());
+
+    // Managers
+    auto& emPause = engine.GetScene()->GetEntityManager();
+
+    // Load sprites
+    ECSEngine::SpriteID pauseSprite = sp.RegisterSprite(titleSheet, {1024, 0, 1024, 768});
+
+    // Create entities
+    ECSEngine::EntityID pauseBG = emPause.CreateEntity();
+    emPause.AddComponent(pauseBG,
+                         ECSEngine::SpriteComponent{.spriteID = pauseSprite, .worldSpace = false});
+    emPause.AddComponent(
+        pauseBG, ECSEngine::InputComponent(idleSprite, walk1Sprite, walk2Sprite, jumpSprite,
+                                           fallSprite, dashSprite, footstepSound, landingSound,
+                                           jumpSound, jumpHighSound, dashSound, 1));
+
+    ECSEngine::EntityID pauseInstruction = emPause.CreateEntity();
+    emPause.AddComponent(
+        pauseInstruction,
+        ECSEngine::SpriteComponent{.spriteID = instructionSprite,
+                                   .transform = ECSEngine::Transform2D::Translation({53, 576}),
+                                   .worldSpace = false});
+
+    // Add all systems
+    auto& smPause = engine.GetScene()->GetSystemManager();
+    smPause.AddSystem(std::make_unique<ECSEngine::SpriteSystem<COMPONENTS>>());
+    smPause.AddSystem(std::make_unique<ECSEngine::InputSystemMenu<COMPONENTS>>());
+
+    engine.SetPause(engine.GetScene());
+    engine.PopPause();
+
 
     engine.Run();
     return 0;

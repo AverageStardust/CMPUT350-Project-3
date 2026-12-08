@@ -256,6 +256,10 @@ private:
         }
     }
 
+    void handlePause(InputManager& im, EngineView<Components...>* engine) {
+        if (im.KeyIsDown(pauseKey)) { engine->AddPause(); }
+    }
+
 public:
     const std::string& GetName() const override {
         static std::string name("InputSystem");
@@ -290,6 +294,7 @@ public:
                 handleWallSliding(sm, im, inputComp, movementComp, collisionComp);
                 handleFriction(movementComp, collisionComp);
                 handleAnimation(sm, inputComp, movementComp, collisionComp, spriteComp);
+                handlePause(im, engine);
             }
         }
 
