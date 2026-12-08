@@ -111,8 +111,8 @@ int main(int argc, char* argv[]) {
     em.AddComponent(camera, ECSEngine::CameraComponent{.position = playerStartPos,
                                                        .paralaxScenes = {backgroundScene1, backgroundScene2}});
     em.AddComponent(camera, ECSEngine::CameraFollower{.targetID = player,
-                                                      .hardExclusion = {256, 0, 512, 768},
-                                                      .softExclusion = {448, 0, 128, 768},
+                                                      .hardExclusion = {256, 256, 512, 512},
+                                                      .softExclusion = {448, 352, 128, 416},
                                                       .speed = 128});
     em.AddComponent(camera, ECSEngine::CameraShake{});
 

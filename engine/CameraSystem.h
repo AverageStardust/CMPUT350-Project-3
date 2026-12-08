@@ -44,7 +44,7 @@ public:
             CameraComponent& camera = cameraPair.second;
             if (camera.active == false) continue;
 
-            Point2D cameraPosition = {camera.position.x, 384};
+            Point2D cameraPosition = camera.position;
             wm.SetWorldCenter(cameraPosition);
 
             if (entity.template HasComponent<CameraFollower>()) {
