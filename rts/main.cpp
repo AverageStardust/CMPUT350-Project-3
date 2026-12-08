@@ -14,8 +14,13 @@ int main(int argc, char* argv[]) {
 
     // Set up engine with scenes
     Engine engine(1024, 768, "ECS Engine");
+
+    // add background layers
     engine.AddScene(engine.MakeScene());
-    engine.InitNewScenes();
+    LoadMap(engine, resourcePath("sky.map"));
+    engine.GetCurrentSystemManager().AddSystem(std::make_unique<ECSEngine::SpriteSystem<COMPONENTS>>());
+
+    engine.AddScene(engine.MakeScene());
 
     // Load sounds
     auto& som = engine.GetSoundManager();
@@ -28,13 +33,13 @@ int main(int argc, char* argv[]) {
     ECSEngine::SoundID dashSound = som.RegisterSound(resourcePath("laserLarge_000.ogg"));
 
     // Managers
-    auto& em = engine.GetScene()->GetEntityManager();
+    auto& em = engine.GetCurrentEntityManager();
     auto& sp = engine.GetSpriteManager();
 
     // Load maps
     ECSEngine::SpriteID spawnerSprite = sp.RegisterSprite(
         resourcePath("spritesheet-tiles-default.png"), {10 * 64 + 12, 5 * 64 + 12, 40, 40});
-    LoadMap(engine, resourcePath("sky.map"), spawnerSprite, {40, 40});
+
     LoadMap(engine, resourcePath("world.map"), spawnerSprite, {40, 40});
 
     // Load sprites
@@ -56,7 +61,8 @@ int main(int argc, char* argv[]) {
                     ECSEngine::GravityComponent{.acceleration = ECSEngine::Point2D(0, 700)});
     em.AddComponent(player, ECSEngine::RespawnComponent{.loc = playerStartPos});
 
-    em.AddComponent(player, ECSEngine::InputComponent(idleSprite, walk1Sprite, walk2Sprite,
+    em.AddComponent(player, ECSEngine::InputComponent
+        (idleSprite, walk1Sprite, walk2Sprite,
                                                       jumpSprite, fallSprite, dashSprite, footstepSound, landingSound, jumpSound, jumpHighSound, dashSound, 1));
 
     em.AddComponent(
@@ -85,7 +91,7 @@ int main(int argc, char* argv[]) {
     em.AddComponent(camera, ECSEngine::CameraShake{});
 
     // Add all systems
-    auto& sm = engine.GetScene()->GetSystemManager();
+    auto& sm = engine.GetCurrentSystemManager();
     sm.AddSystem(std::make_unique<ECSEngine::InputSystem<COMPONENTS>>());
     sm.AddSystem(std::make_unique<ECSEngine::GravitySystem<COMPONENTS>>());
     sm.AddSystem(std::make_unique<ECSEngine::MovementSystem<COMPONENTS>>());
@@ -96,11 +102,8 @@ int main(int argc, char* argv[]) {
     sm.AddSystem(std::make_unique<ECSEngine::SpriteSystem<COMPONENTS>>());
     sm.AddSystem(std::make_unique<ECSEngine::SpawnSystem<COMPONENTS>>());
 
-
-
     // Create the title scene
     engine.AddScene(engine.MakeScene());
-    engine.InitNewScenes();
 
     // Managers
     auto& emTitle = engine.GetScene()->GetEntityManager();
@@ -127,8 +130,6 @@ int main(int argc, char* argv[]) {
     smTitle.AddSystem(std::make_unique<ECSEngine::InputSystem<COMPONENTS>>());
     smTitle.AddSystem(std::make_unique<ECSEngine::SpriteSystem<COMPONENTS>>());
     smTitle.AddSystem(std::make_unique<ECSEngine::InputSystemMenu<COMPONENTS>>());
-
-
 
     engine.Run();
     return 0;

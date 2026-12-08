@@ -40,9 +40,9 @@ public:
     }
 
     tSystemReturn Run(EngineView<Components...>* engine) override {
-        WindowManager& wm = engine->GetWindowManager();
+        WindowManager& wm = engine->GetCurrentWindowManager();
         SpriteManager& sm = engine->GetSpriteManager();
-        EntityManager<Components...>& em = engine->GetEntityManager();
+        EntityManager<Components...>& em = engine->GetCurrentEntityManager();
         auto& spriteStore = em.template GetComponentStorage<SpriteComponent>();
 
         std::unordered_map<ShaderID, sf::VertexArray> shaderVerts = {};
@@ -54,6 +54,9 @@ public:
             Rect bounds = sm.GetSprite(spriteComp.spriteID);
             ShaderID shaderId = spriteComp.shaderID;
             Transform2D transform = spriteComp.transform;
+
+            // uncomment for evil
+            // transform *= Transform2D::Rotation(0.03);
 
             if (em.template HasComponent<LocationComponent>(entityID)) {
                 Point2D location = em.template GetComponent<LocationComponent>(entityID).loc;

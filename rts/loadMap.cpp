@@ -115,7 +115,7 @@ std::unordered_map<char, TileType> ReadDictionary(Engine& engine, std::ifstream&
 
 void AddTile(Engine& engine, TileType& type, ECSEngine::Point2D position,
              ECSEngine::SpriteID spawnSprite, ECSEngine::Point2D spawnSize) {
-    ECSEngine::EntityManager<COMPONENTS>& entityManager = engine.GetEntityManager();
+    ECSEngine::EntityManager<COMPONENTS>& entityManager = engine.GetCurrentEntityManager();
     ECSEngine::EntityID entity = entityManager.CreateEntity();
 
     entityManager.AddComponent(entity, ECSEngine::LocationComponent{position});
@@ -134,11 +134,12 @@ void AddTile(Engine& engine, TileType& type, ECSEngine::Point2D position,
 
     if (type.symbol == 'S') {
         entityManager.AddComponent(
-            entity, ECSEngine::SpawnComponent{.spawnSpriteID = spawnSprite,
-                                              .spawnSize = spawnSize,
-                                              .timeToNextSpawn = ECSEngine::FRAMES_PER_SECOND * 3,
-                                              .timeBetweenSpawns = int(ECSEngine::FRAMES_PER_SECOND * 1.5),
-                                              .totalSpawns = 25});
+            entity,
+            ECSEngine::SpawnComponent{.spawnSpriteID = spawnSprite,
+                                      .spawnSize = spawnSize,
+                                      .timeToNextSpawn = ECSEngine::FRAMES_PER_SECOND * 3,
+                                      .timeBetweenSpawns = int(ECSEngine::FRAMES_PER_SECOND * 1.5),
+                                      .totalSpawns = 25});
     }
 }
 

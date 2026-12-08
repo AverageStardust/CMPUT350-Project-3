@@ -17,7 +17,7 @@ class CameraSystem : public System<Components...> {
 public:
     static void ApplyScreenShake(EngineView<Components...>* engine, Point2D shake) {
         if (shake.Length() > 28) {
-            EntityManager<Components...>& em = engine->GetEntityManager();
+            EntityManager<Components...>& em = engine->GetCurrentEntityManager();
             auto& CameraShakeStore = em.template GetComponentStorage<CameraShake>();
 
             for (auto& cameraShakePair : CameraShakeStore) {
@@ -33,8 +33,8 @@ public:
     }
 
     tSystemReturn Run(EngineView<Components...>* engine) override {
-        EntityManager<Components...>& em = engine->GetEntityManager();
-        WindowManager& wm = engine->GetWindowManager();
+        EntityManager<Components...>& em = engine->GetCurrentEntityManager();
+        WindowManager& wm = engine->GetCurrentWindowManager();
 
         auto& cameraStore = em.template GetComponentStorage<CameraComponent>();
 

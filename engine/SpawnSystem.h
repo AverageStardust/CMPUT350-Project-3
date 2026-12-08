@@ -21,7 +21,7 @@ public:
     }
 
     tSystemReturn Run(EngineView<Components...>* engine) override {
-        EntityManager<Components...>& em = engine->GetEntityManager();
+        EntityManager<Components...>& em = engine->GetCurrentEntityManager();
         auto& spawnStore = em.template GetComponentStorage<SpawnComponent>();
 
         for (auto& spawnPair : spawnStore) {

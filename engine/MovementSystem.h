@@ -18,7 +18,7 @@ public:
     }
 
     tSystemReturn Run(EngineView<Components...>* engine) override {
-        EntityManager<Components...>& em = engine->GetEntityManager();
+        EntityManager<Components...>& em = engine->GetCurrentEntityManager();
 
         auto& movementStore = em.template GetComponentStorage<MovementComponent>();
 

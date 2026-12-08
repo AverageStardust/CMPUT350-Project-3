@@ -265,7 +265,7 @@ public:
     tSystemReturn Run(EngineView<Components...>* engine) override {
         InputManager& im = engine->GetInputManager();
         SoundManager& sm = engine->GetSoundManager();
-        EntityManager<Components...>& em = engine->GetEntityManager();
+        EntityManager<Components...>& em = engine->GetCurrentEntityManager();
         auto& inputStore = em.template GetComponentStorage<InputComponent>();
 
         for (auto& inputPair : inputStore) {
@@ -307,7 +307,7 @@ public:
 
     tSystemReturn Run(EngineView<Components...>* engine) override {
         InputManager& im = engine->GetInputManager();
-        EntityManager<Components...>& em = engine->GetEntityManager();
+        EntityManager<Components...>& em = engine->GetCurrentEntityManager();
         auto& inputStore = em.template GetComponentStorage<InputComponent>();
 
         for (auto& inputPair : inputStore) {

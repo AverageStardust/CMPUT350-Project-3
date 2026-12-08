@@ -21,7 +21,7 @@ public:
     }
 
     tSystemReturn Run(EngineView<Components...>* engine) override {
-        EntityManager<Components...>& em = engine->GetEntityManager();
+        EntityManager<Components...>& em = engine->GetCurrentEntityManager();
 
         Storage<std::pair<EntityID, ScoreComponent>>& scoreStore =
             em.template GetComponentStorage<ScoreComponent>();

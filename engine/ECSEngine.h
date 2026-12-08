@@ -22,8 +22,12 @@ namespace ECSEngine {
 template <typename... Components>
 class EngineView {
 public:
-    virtual WindowManager& GetWindowManager() = 0;
-    virtual EntityManager<Components...>& GetEntityManager() = 0;
+    // shorthand for engine.GetScene()->GetEntityManager();
+    virtual EntityManager<Components...>& GetCurrentEntityManager() = 0;
+    // shorthand for engine.GetScene()->GetWindowManager();
+    virtual WindowManager& GetCurrentWindowManager() = 0;
+    // shorthand for engine.GetScene()->GetSystemManager();
+    virtual SystemManager<Components...>& GetCurrentSystemManager() = 0;
     virtual SoundManager& GetSoundManager() = 0;
     virtual SpriteManager& GetSpriteManager() = 0;
     virtual InputManager& GetInputManager() = 0;
@@ -45,6 +49,9 @@ public:
             // cleanup old objects
             mSoundManager.Cleanup();
 
+            // add new scenes
+            InitNewScenes();
+
             // process inputs
             mInputManager.update(mWindow);
 
@@ -57,9 +64,6 @@ public:
             // clear background
             mWindow->clear(sf::Color::Black);
 
-            // add new scenes
-            InitNewScenes();
-
             // Run scenes
             bool isCurScene = false;
             for (std::shared_ptr<SceneView<Components...>> scene : mScenes) {
@@ -69,14 +73,15 @@ public:
                 }
                 if (scene->DoOneFrame(this, isCurScene) == kSceneDone) {
                     PopScene();
-                    if (mScenes.size() < 1) {
-                        mWindow->close();
-                    }
                 }
             }
 
             // display window
             mWindow->display();
+
+            if (mScenes.size() < 1) {
+                mWindow->close();
+            }
         }
     };
 
@@ -86,15 +91,18 @@ public:
 
     InputManager& GetInputManager() override { return mInputManager; }
 
-    // Here so that system code doesn't need to be fully rewritten
-    // Note that this
-    EntityManager<Components...>& GetEntityManager() override {
+    // shorthand for engine.GetScene()->GetEntityManager();
+    EntityManager<Components...>& GetCurrentEntityManager() override {
         return activeScene->GetEntityManager();
     }
+    // shorthand for engine.GetScene()->GetWindowManager();
+    WindowManager& GetCurrentWindowManager() override { return activeScene->GetWindowManager(); }
+    // shorthand for engine.GetScene()->GetSystemManager();
+    SystemManager<Components...>& GetCurrentSystemManager() override {
+        return activeScene->GetSystemManager();
+    }
 
-    WindowManager& GetWindowManager() override { return activeScene->GetWindowManager(); }
-
-    std::shared_ptr<SceneView<Components...>> GetScene() override { return mScenes.back(); }
+    std::shared_ptr<SceneView<Components...>> GetScene() override { return activeScene; }
 
     std::shared_ptr<SceneView<Components...>> MakeScene() override {
         return std::make_shared<ECSScene<Components...>>(mWindow);

@@ -21,7 +21,7 @@ public:
     }
 
     tSystemReturn Run(EngineView<Components...>* engine) override {
-        EntityManager<Components...>& em = engine->GetEntityManager();
+        EntityManager<Components...>& em = engine->GetCurrentEntityManager();
         auto& collisionStore = em.template GetComponentStorage<CollisionComponent>();
 
         for (auto& collisionPair : collisionStore) {

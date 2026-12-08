@@ -19,7 +19,7 @@ public:
     }
 
     tSystemReturn Run(EngineView<Components...>* engine) override {
-        EntityManager<Components...>& em = engine->GetEntityManager();
+        EntityManager<Components...>& em = engine->GetCurrentEntityManager();
         auto& gravityStore = em.template GetComponentStorage<GravityComponent>();
 
         for (auto& gravityPair : gravityStore) {
