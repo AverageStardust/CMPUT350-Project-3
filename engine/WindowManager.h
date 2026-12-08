@@ -11,7 +11,7 @@ const unsigned int FRAMES_PER_SECOND = 60;
 
 class WindowManager {
 public:
-    WindowManager(std::shared_ptr<sf::RenderWindow> window);
+    WindowManager(std::shared_ptr<sf::RenderWindow> window, std::shared_ptr<sf::Font> font);
     ~WindowManager() = default;
     std::shared_ptr<sf::RenderWindow> GetWindow() const;
     Point2D GetWindowSize() const;
@@ -34,8 +34,10 @@ public:
 
     void DebugDrawRect(const Rect& rect, int red, int green, int blue, int alpha = 255);
     void DebugFrameRect(const Rect& rect, int red, int green, int blue, int alpha = 255);
+    void DebugText(const std::string &str, int pixelSize, Point2D p, sf::Color c);
 
 private:
+    std::shared_ptr<sf::Font> mFont;
     std::shared_ptr<sf::RenderWindow> mWindow;
     Point2D mCameraPosition = {};
     float mWorldUnitsPerPixel = 1;

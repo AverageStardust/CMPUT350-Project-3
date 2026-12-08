@@ -15,6 +15,7 @@
 #include "SpriteManager.h"
 #include "SystemManager.h"
 #include "WindowManager.h"
+#include "FontData.h"
 #include <SFML/Graphics.hpp>
 #include <SFML/Window.hpp>
 
@@ -50,7 +51,13 @@ template <typename... Components>
 class ECSEngine : public EngineView<Components...> {
 public:
     ECSEngine(unsigned int width, unsigned int height, const std::string& name)
-        : mWindow(std::make_shared<sf::RenderWindow>(sf::VideoMode({width, height}), name)) {};
+        : mWindow(std::make_shared<sf::RenderWindow>(sf::VideoMode({width, height}), name)) {
+            // load font
+            mFont = std::make_shared<sf::Font>(sf::Font());
+            if (!mFont->openFromMemory(_font, _font_len)) {
+                fprintf(stderr, "WARNING: Font did not load.\n");
+            }
+        };
     ~ECSEngine() {};
 
     void Run() {
@@ -120,7 +127,7 @@ public:
     }
 
     std::shared_ptr<SceneView<Components...>> MakeScene() override {
-        return std::make_shared<ECSScene<Components...>>(mWindow);
+        return std::make_shared<ECSScene<Components...>>(mWindow, mFont);
     }
 
     void AddScene(std::shared_ptr<SceneView<Components...>> scene) override {
@@ -146,6 +153,7 @@ public:
     void AddPause() { AddScene(pauseScene); }
 
 private:
+    std::shared_ptr<sf::Font> mFont;
     std::shared_ptr<sf::RenderWindow> mWindow;
     SpriteManager mSpriteManager;
     SoundManager mSoundManager;

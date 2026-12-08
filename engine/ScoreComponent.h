@@ -1,5 +1,6 @@
 #pragma once
 
+#include <string>
 #include "Entity.h"
 #include "MathUtil.h"
 #include "SpriteManager.h"
@@ -15,6 +16,9 @@ public:
     float spacing = 38;
     SpriteID digitSpriteID[10];
     EntityID digitID[5] = {};
+
+    std::string displayText;
+    float displayLifetime = 0;
 
 private:
 };

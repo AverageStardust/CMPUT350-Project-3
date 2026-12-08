@@ -4,6 +4,7 @@
 
 #include <limits>
 
+#include "SFML/Audio/Sound.hpp"
 #include "SoundManager.h"
 #include "SpriteManager.h"
 #include <SFML/Graphics/Sprite.hpp>
@@ -17,7 +18,7 @@ struct InputComponent {
     InputComponent(SpriteID idleSprite, SpriteID walk1Sprite, SpriteID walk2Sprite,
                    SpriteID jumpSprite, SpriteID fallSprite, SpriteID dashSprite,
                    SoundID footstepSound, SoundID landingSound, SoundID jumpSound,
-                   SoundID jumpHighSound, SoundID dashSound, uint maxDashes)
+                   SoundID jumpHighSound, SoundID dashSound, SoundID starSound)
         : idleSprite(idleSprite),
           walk1Sprite(walk1Sprite),
           walk2Sprite(walk2Sprite),
@@ -29,7 +30,7 @@ struct InputComponent {
           jumpSound(jumpSound),
           jumpHighSound(jumpHighSound),
           dashSound(dashSound),
-          maxDashes(maxDashes) {}
+          starSound(starSound) {}
     SpriteID idleSprite;
     SpriteID walk1Sprite;
     SpriteID walk2Sprite;
@@ -41,8 +42,13 @@ struct InputComponent {
     SoundID jumpSound;
     SoundID jumpHighSound;
     SoundID dashSound;
+    SoundID starSound;
     float walkCycle = 0;
-    uint maxDashes = 1;
+
+    bool allowJump = false;
+    bool allowWallJump = false;
+    uint maxDashes = 0;
+
     uint dashesLeft = 0;
     uint dashLockout = 0;
     uint jumpTime = 0;

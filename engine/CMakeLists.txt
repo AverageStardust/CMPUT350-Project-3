@@ -22,7 +22,7 @@ else()
 endif()
 
 set(ECS_ENGINE_FILES
-    ECSEngine.h
+    ECSEngine.h FontData.h
     Storage.h
     Entity.h
     MathUtil.h MathUtil.cpp

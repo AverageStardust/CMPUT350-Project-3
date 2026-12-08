@@ -14,6 +14,7 @@ public:
     int timeToNextSpawn;
     int timeBetweenSpawns;  // in frames
     int totalSpawns;
+    float spawnRange;
 
 private:
 };

@@ -40,6 +40,7 @@ int main(int argc, char* argv[]) {
     ECSEngine::SoundID jumpSound = som.RegisterSound(resourcePath("sfx_jump.ogg"));
     ECSEngine::SoundID jumpHighSound = som.RegisterSound(resourcePath("sfx_jump-high.ogg"));
     ECSEngine::SoundID dashSound = som.RegisterSound(resourcePath("laserLarge_000.ogg"));
+    ECSEngine::SoundID starSound = som.RegisterSound(resourcePath("sfx_gem.ogg"));
 
     // Managers
     auto& em = engine.GetCurrentEntityManager();
@@ -73,7 +74,7 @@ int main(int argc, char* argv[]) {
     em.AddComponent(player,
                     ECSEngine::InputComponent(idleSprite, walk1Sprite, walk2Sprite, jumpSprite,
                                               fallSprite, dashSprite, footstepSound, landingSound,
-                                              jumpSound, jumpHighSound, dashSound, 1));
+                                              jumpSound, jumpHighSound, dashSound, starSound));
 
     em.AddComponent(
         player, ECSEngine::CollisionComponent{.localBounds = ECSEngine::Rect(-22, -70, 44, 70)});
@@ -96,14 +97,6 @@ int main(int argc, char* argv[]) {
 
     // Add pause instruction
     std::string titleSheet = resourcePath("titlePage.png");
-    ECSEngine::SpriteID inGameInstructionSprite = sp.RegisterSprite(titleSheet, {918, 768, 240, 30});
-
-    ECSEngine::EntityID inGameInstruction = em.CreateEntity();
-    em.AddComponent(
-        inGameInstruction,
-        ECSEngine::SpriteComponent{.spriteID = inGameInstructionSprite,
-                                   .transform = ECSEngine::Transform2D::Translation({780, 10}),
-                                   .worldSpace = false});
 
 
     // Setup Camera
@@ -144,10 +137,6 @@ int main(int argc, char* argv[]) {
     ECSEngine::EntityID titleBG = emTitle.CreateEntity();
     emTitle.AddComponent(titleBG,
                          ECSEngine::SpriteComponent{.spriteID = titleSprite, .worldSpace = false});
-    emTitle.AddComponent(
-        titleBG, ECSEngine::InputComponent(idleSprite, walk1Sprite, walk2Sprite, jumpSprite,
-                                           fallSprite, dashSprite, footstepSound, landingSound,
-                                           jumpSound, jumpHighSound, dashSound, 1));
 
     ECSEngine::EntityID titleInstruction = emTitle.CreateEntity();
     emTitle.AddComponent(
@@ -176,10 +165,6 @@ int main(int argc, char* argv[]) {
     ECSEngine::EntityID pauseBG = emPause.CreateEntity();
     emPause.AddComponent(pauseBG,
                          ECSEngine::SpriteComponent{.spriteID = pauseSprite, .worldSpace = false});
-    emPause.AddComponent(
-        pauseBG, ECSEngine::InputComponent(idleSprite, walk1Sprite, walk2Sprite, jumpSprite,
-                                           fallSprite, dashSprite, footstepSound, landingSound,
-                                           jumpSound, jumpHighSound, dashSound, 1));
 
     ECSEngine::EntityID pauseInstruction = emPause.CreateEntity();
     emPause.AddComponent(

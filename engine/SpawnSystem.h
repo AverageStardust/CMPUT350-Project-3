@@ -4,6 +4,7 @@
 
 #include "CollisionComponent.h"
 #include "EntityManager.h"
+#include "InputComponent.h"
 #include "LocationComponent.h"
 #include "MathUtil.h"
 #include "SpawnComponent.h"
@@ -23,6 +24,7 @@ public:
     tSystemReturn Run(EngineView<Components...>* engine) override {
         EntityManager<Components...>& em = engine->GetCurrentEntityManager();
         auto& spawnStore = em.template GetComponentStorage<SpawnComponent>();
+        auto& inputStore = em.template GetComponentStorage<InputComponent>();
 
         for (auto& spawnPair : spawnStore) {
             Entity<Components...>& entity = em.GetEntity(spawnPair.first);
@@ -30,6 +32,19 @@ public:
                 SpawnComponent& spawnComp = spawnPair.second;
                 LocationComponent& locationComp =
                     em.template GetComponent<LocationComponent>(entity);
+
+                bool enabled = false;
+
+                for (auto& inputPair : inputStore) {
+                    if (em.template HasComponent<LocationComponent>(inputPair.first)) {
+                        LocationComponent& playerLocationComp =
+                            em.template GetComponent<LocationComponent>(inputPair.first);
+                        float distance = locationComp.loc.Distance(playerLocationComp.loc);
+                        if (distance < spawnComp.spawnRange) enabled = true;
+                    }
+                }
+
+                if (!enabled) continue;
 
                 if (spawnComp.totalSpawns > 0) {
                     if (spawnComp.timeToNextSpawn > 0) {

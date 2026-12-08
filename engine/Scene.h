@@ -8,6 +8,7 @@
 #include "Keyboard.h"
 #include "LocationComponent.h"
 #include "MathUtil.h"
+#include "SFML/Graphics/Font.hpp"
 #include "SFML/Graphics/RenderWindow.hpp"
 #include "SoundManager.h"
 #include "SpriteManager.h"
@@ -39,7 +40,7 @@ public:
 template <typename... Components>
 class ECSScene : public SceneView<Components...> {
 public:
-    ECSScene(std::shared_ptr<sf::RenderWindow> window) : mWindowManager(window) {};
+    ECSScene(std::shared_ptr<sf::RenderWindow> window, std::shared_ptr<sf::Font> font) : mWindowManager({window, font}) {};
     ~ECSScene() {};
 
     EntityManager<Components...>& GetEntityManager() override { return mEntityManager; }

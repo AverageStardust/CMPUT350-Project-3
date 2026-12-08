@@ -10,6 +10,7 @@
 #include "LocationComponent.h"
 #include "MathUtil.h"
 #include "ScoreComponent.h"
+#include "SoundManager.h"
 #include "System.h"
 
 namespace ECSEngine {
@@ -151,8 +152,38 @@ public:
                             em.RemoveEntity(otherPair.first);
 
                             auto& scoreStore = em.template GetComponentStorage<ScoreComponent>();
+                            InputComponent& inputComp =
+                                em.template GetComponent<InputComponent>(dynamicEntity);
+
+
                             for (auto& scorePair : scoreStore) {
-                                scorePair.second.score += 67;
+                                scorePair.second.score += 5;
+
+                                SoundManager& sm = engine->GetSoundManager();
+
+                                if (scorePair.second.score == 5) {
+                                    inputComp.allowJump = true;
+                                    scorePair.second.displayText = "Jump Unlocked!";
+                                    scorePair.second.displayLifetime = 3.0f;
+                                    sm.Play(inputComp.starSound, 0.35);
+                                } else if (scorePair.second.score == 30) {
+                                    inputComp.maxDashes = 1;
+                                    scorePair.second.displayText = "Dash Unlocked!";
+                                    scorePair.second.displayLifetime = 3.0f;
+                                    sm.Play(inputComp.starSound, 0.35);
+                                } else if (scorePair.second.score == 60) {
+                                    inputComp.allowWallJump = true;
+                                    scorePair.second.displayText = "Wall Jump Unlocked!";
+                                    scorePair.second.displayLifetime = 2.5f;
+                                    sm.Play(inputComp.starSound, 0.35);
+                                } else if (scorePair.second.score == 90) {
+                                    inputComp.maxDashes = 2;
+                                    scorePair.second.displayText = "Second Dash Unlocked!";
+                                    scorePair.second.displayLifetime = 2.5f;
+                                    sm.Play(inputComp.starSound, 0.35);
+                                } else {
+                                    sm.Play(inputComp.starSound, 0.04);
+                                }
                             }
                         }
                     }

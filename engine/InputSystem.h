@@ -96,19 +96,19 @@ private:
         // coyote time
         if (collisionComp.onGround) {
             inputComp.timeSinceGround = 0;
-            inputComp.dashesLeft = 1;  // restore dashes
+            inputComp.dashesLeft = inputComp.maxDashes;  // restore dashes
         } else {
             inputComp.timeSinceGround++;
         }
         if (collisionComp.onLeftWall) {
             inputComp.timeSinceLeftWall = 0;
-            inputComp.dashesLeft = 1;  // restore dashes
+            inputComp.dashesLeft = inputComp.maxDashes;  // restore dashes
         } else {
             inputComp.timeSinceLeftWall++;
         }
         if (collisionComp.onRightWall) {
             inputComp.timeSinceRightWall = 0;
-            inputComp.dashesLeft = 1;  // restore dashes
+            inputComp.dashesLeft = inputComp.maxDashes;  // restore dashes
         } else {
             inputComp.timeSinceRightWall++;
         }
@@ -154,12 +154,12 @@ private:
                        MovementComponent& movementComp) {
         if (inputComp.jumpBufferTime > 0) {
             // veritcal jump
-            if (inputComp.timeSinceGround < kCoyoteTime) {
+            if (inputComp.allowJump && inputComp.timeSinceGround < kCoyoteTime) {
                 lockJump(inputComp);
                 inputComp.jumpTime = kVerticalJumpTime;
                 movementComp.velocity.y = -kJumpInitalAcceleration;
                 sm.Play(inputComp.jumpSound, 0.4);
-            } else if (inputComp.timeSinceLeftWall < kCoyoteTime &&
+            } else if (inputComp.allowWallJump && inputComp.timeSinceLeftWall < kCoyoteTime &&
                        inputComp.timeSinceLeftWall < inputComp.timeSinceRightWall) {
                 // wall jump left
                 lockJump(inputComp);
@@ -167,7 +167,7 @@ private:
                 movementComp.velocity.x = kJumpWallHorizontalAcceleration;
                 movementComp.velocity.y = -kJumpWallVerticalAcceleration;
                 sm.Play(inputComp.jumpSound, 0.3);
-            } else if (inputComp.timeSinceRightWall < kCoyoteTime) {
+            } else if (inputComp.allowWallJump && inputComp.timeSinceRightWall < kCoyoteTime) {
                 // wall jump right
                 lockJump(inputComp);
                 inputComp.jumpTime = kWallJumpTime;
@@ -222,7 +222,8 @@ private:
         if (std::abs(movementComp.velocity.x) > 30) {
             bool flip = movementComp.velocity.x < 0;
             spriteComp.transform.basis.cells[0] = flip ? -1 : 1;
-            spriteComp.transform.origin.x = std::abs(spriteComp.transform.origin.x) * (flip ? 1 : -1);
+            spriteComp.transform.origin.x =
+                std::abs(spriteComp.transform.origin.x) * (flip ? 1 : -1);
         }
 
         if (collisionComp.onGround) {
@@ -257,7 +258,9 @@ private:
     }
 
     void handlePause(InputManager& im, EngineView<Components...>* engine) {
-        if (im.KeyIsDown(pauseKey)) { engine->AddPause(); }
+        if (im.KeyIsDown(pauseKey)) {
+            engine->AddPause();
+        }
     }
 
 public:
@@ -312,18 +315,11 @@ public:
 
     tSystemReturn Run(EngineView<Components...>* engine) override {
         InputManager& im = engine->GetInputManager();
-        EntityManager<Components...>& em = engine->GetCurrentEntityManager();
-        auto& inputStore = em.template GetComponentStorage<InputComponent>();
 
-        for (auto& inputPair : inputStore) {
-            Entity<Components...>& entity = em.GetEntity(inputPair.first);
-
-            if (entity.template HasComponent<InputComponent>()) {
-                if (im.KeyIsDown(menuKey)) {
-                    return kExit;
-                }
-            }
+        if (im.KeyIsDown(menuKey)) {
+            return kExit;
         }
+
         return kContinue;
     }
 };

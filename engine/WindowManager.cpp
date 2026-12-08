@@ -8,7 +8,7 @@
 
 namespace ECSEngine {
 
-WindowManager::WindowManager(std::shared_ptr<sf::RenderWindow> window): mWindow(window) {
+WindowManager::WindowManager(std::shared_ptr<sf::RenderWindow> window, std::shared_ptr<sf::Font> font): mFont(font), mWindow(window) {
     mWindow->setFramerateLimit(FRAMES_PER_SECOND);
 }
 
@@ -44,6 +44,15 @@ void WindowManager::DebugFrameRect(const Rect& rect, int red, int green, int blu
     sfRect.setOutlineThickness(std::max(1.0f, 1.0f / mWorldUnitsPerPixel));
 
     mWindow->draw(sfRect);
+}
+
+void WindowManager::DebugText(const std::string &str, int pixelSize, Point2D p, sf::Color c) {
+    sf::Text text(*mFont, str, pixelSize);
+
+    text.setFillColor(c);
+    text.setPosition(p.AsSfmlVectorF());
+
+    mWindow->draw(text);
 }
 
 Rect WindowManager::WindowToWorld(const Rect& rect) const {
