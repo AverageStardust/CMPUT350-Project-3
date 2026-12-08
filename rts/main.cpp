@@ -81,6 +81,7 @@ int main(int argc, char* argv[]) {
     em.AddComponent(player, ECSEngine::SpriteComponent{
                                 .spriteID = idleSprite,
                                 .transform = ECSEngine::Transform2D::Translation({-64, -128}),
+                                .depth = 100,
                                 .worldSpace = true});
 
     // Setup score component

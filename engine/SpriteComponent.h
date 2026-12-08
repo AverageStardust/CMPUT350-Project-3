@@ -15,7 +15,7 @@ public:
     SpriteID spriteID;
     ShaderID shaderID = NullShader;
     Transform2D transform = {};
-    float depth = 0;
+    int depth = 0;
     bool worldSpace = true;  // If false, this sprite is drawn in screen space instead of world space
 private:
 };

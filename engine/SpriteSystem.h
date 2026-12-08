@@ -40,17 +40,28 @@ public:
         return windowSpace.Round().AsSfmlVectorF();
     }
 
+    static bool depthCompare(std::pair<EntityID, SpriteComponent>* a, std::pair<EntityID, SpriteComponent>* b)
+    {
+        return a->second.depth < b->second.depth;
+    }
+
     tSystemReturn Run(EngineView<Components...>* engine) override {
         WindowManager& wm = engine->GetCurrentWindowManager();
         SpriteManager& sm = engine->GetSpriteManager();
         EntityManager<Components...>& em = engine->GetCurrentEntityManager();
         auto& spriteStore = em.template GetComponentStorage<SpriteComponent>();
 
-        std::unordered_map<ShaderID, sf::VertexArray> shaderVerts = {};
+        std::vector<std::pair<EntityID, SpriteComponent>*> orderedSprites = {};
+        for (std::pair<EntityID, SpriteComponent>& pair_ptr : spriteStore) {
+            orderedSprites.push_back(&pair_ptr);
+        }
 
-        for (std::pair<EntityID, SpriteComponent> pair : spriteStore) {
-            EntityID entityID = pair.first;
-            SpriteComponent& spriteComp = pair.second;
+        std::sort(orderedSprites.begin(), orderedSprites.end(), depthCompare);
+
+        std::unordered_map<ShaderID, sf::VertexArray> shaderVerts = {};
+        for (std::pair<EntityID, SpriteComponent>* pair : orderedSprites) {
+            EntityID entityID = pair->first;
+            SpriteComponent& spriteComp = pair->second;
 
             Rect bounds = sm.GetSprite(spriteComp.spriteID);
             ShaderID shaderId = spriteComp.shaderID;
@@ -88,19 +99,18 @@ public:
             verts[index + 5].texCoords = bounds.bottomRight.AsSfmlVectorF();
         }
 
-        //ShaderManager& shm = engine->GetShaderManager();
+        ShaderManager& shm = engine->GetShaderManager();
         std::shared_ptr<sf::RenderWindow> window = wm.GetWindow();
 
         sf::RenderStates states;
         states.texture = &sm.GetTexture();
 
         for (auto& pair : shaderVerts) {
-            // TODO: FIX
-            // if (pair.first != NullShader) {
-            //     states.shader = shm.GetShader(pair.first).get();
-            // } else {
-            //     states.shader = NULL;
-            // }
+            if (pair.first != NullShader) {
+                states.shader = shm.GetShader(pair.first).get();
+            } else {
+                states.shader = NULL;
+            }
 
             window->draw(pair.second, states);
         }

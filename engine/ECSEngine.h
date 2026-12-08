@@ -10,6 +10,7 @@
 #include "LocationComponent.h"
 #include "MathUtil.h"
 #include "Scene.h"
+#include "ShaderManager.h"
 #include "SoundManager.h"
 #include "SpriteManager.h"
 #include "SystemManager.h"
@@ -26,6 +27,7 @@ public:
     virtual SoundManager& GetSoundManager() = 0;
     virtual SpriteManager& GetSpriteManager() = 0;
     virtual InputManager& GetInputManager() = 0;
+    virtual ShaderManager& GetShaderManager() = 0;
 };
 
 template <typename... Components>
@@ -94,6 +96,8 @@ public:
 
     InputManager& GetInputManager() override { return mInputManager; }
 
+    ShaderManager& GetShaderManager() override { return mShaderManager; }
+
     // shorthand for engine.GetScene()->GetEntityManager();
     EntityManager<Components...>& GetCurrentEntityManager() override {
         return activeScene->GetEntityManager();
@@ -137,7 +141,7 @@ public:
 
     std::shared_ptr<SceneView<Components...>> GetActive() { return activeScene; }
 
-    void SetPause(std::shared_ptr<SceneView<Components...>> pause) { pauseScene = pause; } 
+    void SetPause(std::shared_ptr<SceneView<Components...>> pause) { pauseScene = pause; }
     void PopPause() { mNewScenes.pop_back(); }
     void AddPause() { AddScene(pauseScene); }
 
@@ -146,6 +150,8 @@ private:
     SpriteManager mSpriteManager;
     SoundManager mSoundManager;
     InputManager mInputManager;
+    ShaderManager mShaderManager;
+
     std::vector<std::shared_ptr<SceneView<Components...>>> mScenes;
     std::vector<std::shared_ptr<SceneView<Components...>>> mNewScenes;
 
