@@ -19,20 +19,25 @@
 
 namespace ECSEngine {
 
-template <typename... Components>
-class EngineView {
+class GenericEngineView {
 public:
-    // shorthand for engine.GetScene()->GetEntityManager();
-    virtual EntityManager<Components...>& GetCurrentEntityManager() = 0;
     // shorthand for engine.GetScene()->GetWindowManager();
     virtual WindowManager& GetCurrentWindowManager() = 0;
-    // shorthand for engine.GetScene()->GetSystemManager();
-    virtual SystemManager<Components...>& GetCurrentSystemManager() = 0;
     virtual SoundManager& GetSoundManager() = 0;
     virtual SpriteManager& GetSpriteManager() = 0;
     virtual InputManager& GetInputManager() = 0;
+};
+
+template <typename... Components>
+class EngineView : public GenericEngineView {
+public:
+    // shorthand for engine.GetScene()->GetEntityManager();
+    virtual EntityManager<Components...>& GetCurrentEntityManager() = 0;
+    // shorthand for engine.GetScene()->GetSystemManager();
+    virtual SystemManager<Components...>& GetCurrentSystemManager() = 0;
 
     virtual std::shared_ptr<SceneView<Components...>> GetScene() = 0;
+    virtual std::shared_ptr<SceneView<Components...>> GetScene(int n) = 0;
     virtual std::shared_ptr<SceneView<Components...>> MakeScene() = 0;
     virtual void AddScene(std::shared_ptr<SceneView<Components...>> scene) = 0;
 };
@@ -65,13 +70,9 @@ public:
             mWindow->clear(sf::Color::Black);
 
             // Run scenes
-            bool isCurScene = false;
             for (std::shared_ptr<SceneView<Components...>> scene : mScenes) {
                 activeScene = scene;
-                if (scene == GetScene()) {
-                    isCurScene = true;
-                }
-                if (scene->DoOneFrame(this, isCurScene) == kSceneDone) {
+                if (scene->DoOneFrame(this, scene == mScenes.back()) == kSceneDone) {
                     PopScene();
                 }
             }
@@ -103,6 +104,14 @@ public:
     }
 
     std::shared_ptr<SceneView<Components...>> GetScene() override { return activeScene; }
+
+    std::shared_ptr<SceneView<Components...>> GetScene(int n) override {
+        if (n >= 0 && n < (int)mScenes.size()) {
+            return mScenes[n];
+        } else {
+            return nullptr;
+        }
+    }
 
     std::shared_ptr<SceneView<Components...>> MakeScene() override {
         return std::make_shared<ECSScene<Components...>>(mWindow);

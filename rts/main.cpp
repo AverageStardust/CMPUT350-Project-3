@@ -1,6 +1,9 @@
 #include "main.h"
 
+#include <memory>
+
 #include "CameraComponent.h"
+#include "ECSEngine.h"
 #include "Entity.h"
 #include "MathUtil.h"
 #include "ScoreComponent.h"
@@ -17,17 +20,23 @@ int main(int argc, char* argv[]) {
 
     // add background layers
     engine.AddScene(engine.MakeScene());
+    std::shared_ptr<ECSEngine::GenericSceneView> backgroundScene1 = engine.GetScene();
+    LoadMap(engine, resourcePath("farSky.map"));
+    engine.GetCurrentSystemManager().AddSystem(
+        std::make_unique<ECSEngine::SpriteSystem<COMPONENTS>>());
+
+    engine.AddScene(engine.MakeScene());
+    std::shared_ptr<ECSEngine::GenericSceneView> backgroundScene2 = engine.GetScene();
     LoadMap(engine, resourcePath("sky.map"));
-    engine.GetCurrentSystemManager().AddSystem(std::make_unique<ECSEngine::SpriteSystem<COMPONENTS>>());
+    engine.GetCurrentSystemManager().AddSystem(
+        std::make_unique<ECSEngine::SpriteSystem<COMPONENTS>>());
 
     engine.AddScene(engine.MakeScene());
 
     // Load sounds
     auto& som = engine.GetSoundManager();
-    ECSEngine::SoundID footstepSound =
-        som.RegisterSound(resourcePath("footstep_grass_003.ogg"));
-    ECSEngine::SoundID landingSound =
-        som.RegisterSound(resourcePath("footstep_snow_001.ogg"));
+    ECSEngine::SoundID footstepSound = som.RegisterSound(resourcePath("footstep_grass_003.ogg"));
+    ECSEngine::SoundID landingSound = som.RegisterSound(resourcePath("footstep_snow_001.ogg"));
     ECSEngine::SoundID jumpSound = som.RegisterSound(resourcePath("sfx_jump.ogg"));
     ECSEngine::SoundID jumpHighSound = som.RegisterSound(resourcePath("sfx_jump-high.ogg"));
     ECSEngine::SoundID dashSound = som.RegisterSound(resourcePath("laserLarge_000.ogg"));
@@ -61,15 +70,18 @@ int main(int argc, char* argv[]) {
                     ECSEngine::GravityComponent{.acceleration = ECSEngine::Point2D(0, 700)});
     em.AddComponent(player, ECSEngine::RespawnComponent{.loc = playerStartPos});
 
-    em.AddComponent(player, ECSEngine::InputComponent
-        (idleSprite, walk1Sprite, walk2Sprite,
-                                                      jumpSprite, fallSprite, dashSprite, footstepSound, landingSound, jumpSound, jumpHighSound, dashSound, 1));
+    em.AddComponent(player,
+                    ECSEngine::InputComponent(idleSprite, walk1Sprite, walk2Sprite, jumpSprite,
+                                              fallSprite, dashSprite, footstepSound, landingSound,
+                                              jumpSound, jumpHighSound, dashSound, 1));
 
     em.AddComponent(
         player, ECSEngine::CollisionComponent{.localBounds = ECSEngine::Rect(-22, -70, 44, 70)});
 
     em.AddComponent(player, ECSEngine::SpriteComponent{
-                                .spriteID = idleSprite, .transform = ECSEngine::Transform2D::Translation({-64, -128}), .worldSpace = true});
+                                .spriteID = idleSprite,
+                                .transform = ECSEngine::Transform2D::Translation({-64, -128}),
+                                .worldSpace = true});
 
     // Setup score component
     ECSEngine::ScoreComponent scoreComp = {};
@@ -83,7 +95,8 @@ int main(int argc, char* argv[]) {
 
     // Setup Camera
     ECSEngine::EntityID camera = em.CreateEntity();
-    em.AddComponent(camera, ECSEngine::CameraComponent{.position = playerStartPos});
+    em.AddComponent(camera, ECSEngine::CameraComponent{.position = playerStartPos,
+                                                       .paralaxScenes = {backgroundScene1, backgroundScene2}});
     em.AddComponent(camera, ECSEngine::CameraFollower{.targetID = player,
                                                       .hardExclusion = {256, 0, 512, 768},
                                                       .softExclusion = {448, 0, 128, 768},
@@ -116,14 +129,19 @@ int main(int argc, char* argv[]) {
 
     // Create entities
     ECSEngine::EntityID titleBG = emTitle.CreateEntity();
-    emTitle.AddComponent(titleBG, ECSEngine::SpriteComponent{
-                                .spriteID = titleSprite, .worldSpace = false});
-    emTitle.AddComponent(titleBG, ECSEngine::InputComponent(idleSprite, walk1Sprite, walk2Sprite,
-                                                      jumpSprite, fallSprite, dashSprite, footstepSound, landingSound, jumpSound, jumpHighSound, dashSound, 1));
+    emTitle.AddComponent(titleBG,
+                         ECSEngine::SpriteComponent{.spriteID = titleSprite, .worldSpace = false});
+    emTitle.AddComponent(
+        titleBG, ECSEngine::InputComponent(idleSprite, walk1Sprite, walk2Sprite, jumpSprite,
+                                           fallSprite, dashSprite, footstepSound, landingSound,
+                                           jumpSound, jumpHighSound, dashSound, 1));
 
     ECSEngine::EntityID titleInstruction = emTitle.CreateEntity();
-    emTitle.AddComponent(titleInstruction, ECSEngine::SpriteComponent{
-                                .spriteID = instructionSprite, .transform = ECSEngine::Transform2D::Translation({53, 576}), .worldSpace = false});
+    emTitle.AddComponent(
+        titleInstruction,
+        ECSEngine::SpriteComponent{.spriteID = instructionSprite,
+                                   .transform = ECSEngine::Transform2D::Translation({53, 576}),
+                                   .worldSpace = false});
 
     // Add all systems
     auto& smTitle = engine.GetScene()->GetSystemManager();

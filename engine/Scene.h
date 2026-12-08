@@ -20,16 +20,20 @@ namespace ECSEngine {
 
 enum tSceneReturn { kSceneContinue, kSceneDone };
 
+class GenericSceneView {
+public:
+    virtual WindowManager& GetWindowManager() = 0;
+
+    bool debug = false;
+};
+
 template <typename... Components>
-class SceneView {
+class SceneView: public GenericSceneView {
 public:
     virtual EntityManager<Components...>& GetEntityManager() = 0;
-    virtual WindowManager& GetWindowManager() = 0;
     virtual SystemManager<Components...>& GetSystemManager() = 0;
 
     virtual tSceneReturn DoOneFrame(EngineView<Components...>* engine, bool isActive) = 0;
-
-    bool debug = false;
 };
 
 template <typename... Components>

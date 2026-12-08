@@ -1,5 +1,6 @@
 #pragma once
 
+#include <cmath>
 #include "CameraComponent.h"
 #include "Entity.h"
 #include "EntityManager.h"
@@ -75,6 +76,16 @@ public:
 
             wm.SetWorldCenter(cameraPosition);
             wm.SetWorldScale(camera.worldUnitsPerPixel);
+
+            float paralaxRatio = std::pow(0.7, camera.paralaxScenes.size());
+            for (auto paralaxScene : camera.paralaxScenes) {
+                WindowManager& pwm = paralaxScene->GetWindowManager();
+
+                pwm.SetWorldCenter(cameraPosition.PairwiseMult({paralaxRatio, 1}));
+                pwm.SetWorldScale(camera.worldUnitsPerPixel);
+
+                paralaxRatio /= 0.7;
+            }
 
             break;  // found camera, done
         }

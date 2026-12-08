@@ -1,0 +1,11 @@
+dictionary 1
+c spritesheet-backgrounds-default.png 256 512 256 256
+d spritesheet-backgrounds-default.png 768 512 256 256
+w spritesheet-backgrounds-default.png 256 0 256 256
+b spritesheet-backgrounds-default.png 0 0 256 256
+map origin -1024 -512 tile 256 256 size 22 5
+bbbbbbbbbbbbbbbbbbbbbb
+bbbbbbbbbbbbbbbbbbbbbb
+cdccdddcddcdcdcdcdcccd
+wwwwwwwwwwwwwwwwwwwwww
+wwwwwwwwwwwwwwwwwwwwww
