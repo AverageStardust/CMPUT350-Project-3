@@ -163,12 +163,12 @@ public:
 
                                 if (scorePair.second.score == 5) {
                                     inputComp.allowJump = true;
-                                    scorePair.second.displayText = "Jump Unlocked!";
+                                    scorePair.second.displayText = "Jump Unlocked! Press z to jump!";
                                     scorePair.second.displayLifetime = 3.0f;
                                     sm.Play(inputComp.starSound, 0.35);
                                 } else if (scorePair.second.score == 45) {
                                     inputComp.maxDashes = 1;
-                                    scorePair.second.displayText = "Dash Unlocked!";
+                                    scorePair.second.displayText = "Dash Unlocked! Press c to dash!";
                                     scorePair.second.displayLifetime = 3.0f;
                                     sm.Play(inputComp.starSound, 0.35);
                                 } else if (scorePair.second.score == 75) {
@@ -178,13 +178,13 @@ public:
                                     sm.Play(inputComp.starSound, 0.35);
                                 } else if (scorePair.second.score == 90) {
                                     inputComp.maxDashes = 2;
-                                    scorePair.second.displayText = "Second Dash Unlocked!";
+                                    scorePair.second.displayText = "Double Dash Unlocked!";
                                     scorePair.second.displayLifetime = 2.5f;
                                     sm.Play(inputComp.starSound, 0.35);
                                 } else if (scorePair.second.score == 135) {
                                     inputComp.maxDashes = 2;
                                     scorePair.second.displayText = "All Stars Collected. You Win!";
-                                    scorePair.second.displayLifetime = 5.0f;
+                                    scorePair.second.displayLifetime = 8.0f;
                                     sm.Play(inputComp.starSound, 0.35);
                                 } else {
                                     sm.Play(inputComp.starSound, 0.04);
