@@ -9,8 +9,8 @@ void main() {
 
     vec4 pixel = texture2D(texture, sampleCoord);
 
-    pixel.rgb *= 0.9;
-    pixel.rgb += 0.1;
+    pixel.rgb *= 0.8;
+    pixel.rgb += 0.2;
 
     gl_FragColor = pixel;
 }
