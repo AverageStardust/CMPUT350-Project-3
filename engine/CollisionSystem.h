@@ -171,17 +171,17 @@ public:
                                     scorePair.second.displayText = "Dash Unlocked! Press c to dash!";
                                     scorePair.second.displayLifetime = 3.0f;
                                     sm.Play(inputComp.starSound, 0.35);
-                                } else if (scorePair.second.score == 75) {
+                                } else if (scorePair.second.score == 90) {
                                     inputComp.allowWallJump = true;
                                     scorePair.second.displayText = "Wall Jump Unlocked!";
                                     scorePair.second.displayLifetime = 2.5f;
                                     sm.Play(inputComp.starSound, 0.35);
-                                } else if (scorePair.second.score == 90) {
+                                } else if (scorePair.second.score == 105) {
                                     inputComp.maxDashes = 2;
                                     scorePair.second.displayText = "Double Dash Unlocked!";
                                     scorePair.second.displayLifetime = 2.5f;
                                     sm.Play(inputComp.starSound, 0.35);
-                                } else if (scorePair.second.score == 135) {
+                                } else if (scorePair.second.score == 165) {
                                     inputComp.maxDashes = 2;
                                     scorePair.second.displayText = "All Stars Collected. You Win!";
                                     scorePair.second.displayLifetime = 8.0f;
