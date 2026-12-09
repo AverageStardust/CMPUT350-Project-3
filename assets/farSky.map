@@ -4,12 +4,12 @@ d spritesheet-backgrounds-default.png 768 512 256 256
 w spritesheet-backgrounds-default.png 256 0 256 256
 b spritesheet-backgrounds-default.png 0 0 256 256
 z spritesheet-backgrounds-default.png 512 512 256 256
-map origin -1024 -512 tile 256 256 size 22 8
-bbzbbbbzbbbbzbbbbzbbbb
-bbbbbzbbbzbbzbzbbbbzbb
-cdccdddcddcdcdcdcdcccd
-wwwwwwwwwwwwwwwwwwwwww
-wwwwwwwwwwwwwwwwwwwwww
-wwwwwwwwwwwwwwwwwwwwww
-wwwwwwwwwwwwwwwwwwwwww
-wwwwwwwwwwwwwwwwwwwwww
+map origin -1216 -448 tile 256 256 size 44 8
+bbzbbbbzbbbbzbbbbzbbbbbbzbbbbzbbbbzbbbbzbbbb
+bbbbbzbbbzbbzbzbbbbzbbbbbbbzbbbzbbzbzbbbbzbb
+cdccdddcddcdcdcdcdcccdcdccdddcddcdcdcdcdcccd
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww

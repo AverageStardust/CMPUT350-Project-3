@@ -73,7 +73,7 @@ int main(int argc, char* argv[]) {
     // Place player
     ECSEngine::EntityID player = em.CreateEntity();
 
-    ECSEngine::Point2D playerStartPos = ECSEngine::Point2D(768, 512);
+    ECSEngine::Point2D playerStartPos = ECSEngine::Point2D(2240, 832);
     em.AddComponent(player, ECSEngine::LocationComponent{.loc = playerStartPos});
     em.AddComponent(player, ECSEngine::MovementComponent{.velocity = ECSEngine::Point2D(0, 0)});
     em.AddComponent(player,
@@ -113,11 +113,13 @@ int main(int argc, char* argv[]) {
     em.AddComponent(camera, ECSEngine::CameraComponent{.position = playerStartPos,
                                                        .paralaxScenes = {backgroundScene1, backgroundScene2}});
     em.AddComponent(camera, ECSEngine::CameraFollower{.targetID = player,
-                                                      .hardExclusion = {256, 256, 512, 512},
+                                                      .hardExclusion = {320, 304, 512, 480},
                                                       .softExclusion = {448, 352, 128, 416},
                                                       .speed = 128});
     em.AddComponent(camera, ECSEngine::CameraShake{});
 
+    //{320, 288, 512, 512}
+    //{480, 352, 128, 416}
     // Add all systems
     auto& sm = engine.GetCurrentSystemManager();
     sm.AddSystem(std::make_unique<ECSEngine::InputSystem<COMPONENTS>>());

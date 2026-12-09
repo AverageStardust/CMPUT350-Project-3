@@ -34,7 +34,13 @@
 - Spawner
 - General optimization, fixes, & polish
 #### Project Part 3
--
+- Update Sprite Manager
+- Add shaders & depth sorting
+- Create third parallax layer
+- Changes to physics and camera
+- Add text popups
+- Make abilities unlockable
+- Add flocking to collectibles
 
 ### Liam Latham
 #### Project Part 2
@@ -48,4 +54,10 @@
 - Create/initialize Player
 - Collectables
 #### Project Part 3
--
+- Scene.h
+- Update ECSEngine
+- Initialize scenes in main
+- Add title scene
+- Add pause scene
+- Shader Manager
+- Design level
