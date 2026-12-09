@@ -42,8 +42,8 @@ public:
         return windowSpace.Round().AsSfmlVectorF();
     }
 
-    static bool depthCompare(std::pair<EntityID, SpriteComponent>* a, std::pair<EntityID, SpriteComponent>* b)
-    {
+    static bool depthCompare(std::pair<EntityID, SpriteComponent>* a,
+                             std::pair<EntityID, SpriteComponent>* b) {
         return a->second.depth < b->second.depth;
     }
 
@@ -85,6 +85,10 @@ public:
             if (!shaderVerts.contains(shaderId)) {
                 shaderVerts[shaderId] = sf::VertexArray{sf::PrimitiveType::Triangles};
             }
+
+            Point2D center = TransformVertex(wm, spriteComp, transform, bounds.Size() * 0.5);
+            if (center.DistanceSq({512, 384}) > 1024 * 1024) continue;
+
             sf::VertexArray& verts = shaderVerts[shaderId];
             size_t index = verts.getVertexCount();
             verts.resize(index + 6);
