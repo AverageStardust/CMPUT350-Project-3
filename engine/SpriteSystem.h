@@ -5,6 +5,7 @@
 
 #include "Entity.h"
 #include "EntityManager.h"
+#include "InputComponent.h"
 #include "LocationComponent.h"
 #include "MathUtil.h"
 #include "SFML/Graphics/Shader.hpp"
@@ -60,6 +61,7 @@ public:
         std::sort(orderedSprites.begin(), orderedSprites.end(), depthCompare);
 
         std::unordered_map<ShaderID, sf::VertexArray> shaderVerts = {};
+        Point2D playerPosition = {};
         for (std::pair<EntityID, SpriteComponent>* pair : orderedSprites) {
             EntityID entityID = pair->first;
             SpriteComponent& spriteComp = pair->second;
@@ -74,6 +76,10 @@ public:
             if (em.template HasComponent<LocationComponent>(entityID)) {
                 Point2D location = em.template GetComponent<LocationComponent>(entityID).loc;
                 transform *= Transform2D::Translation(location);
+            }
+
+            if (em.template HasComponent<InputComponent>(entityID)) {
+                playerPosition = TransformVertex(wm, spriteComp, transform, bounds.Size() / 2);
             }
 
             if (!shaderVerts.contains(shaderId)) {

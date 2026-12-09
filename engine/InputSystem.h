@@ -10,6 +10,7 @@
 #include "Keyboard.h"
 #include "LocationComponent.h"
 #include "MathUtil.h"
+#include "ShaderManager.h"
 #include "SoundManager.h"
 #include "SpriteComponent.h"
 #include "System.h"
@@ -127,7 +128,7 @@ private:
 
     void HandleDashing(EngineView<Components...>* engine, SoundManager& sm, InputManager& im,
                        InputComponent& inputComp, MovementComponent& movementComp,
-                       GravityComponent& gravityComp) {
+                       GravityComponent& gravityComp, SpriteComponent& spriteComp) {
         if (inputComp.dashBufferTime > 0) {
             inputComp.dashBufferTime--;
             if (inputComp.dashesLeft > 0 && inputComp.dashLockout == 0) {
@@ -147,6 +148,12 @@ private:
                     sm.Play(inputComp.dashSound, 0.7);
                 }
             }
+        }
+
+        if (gravityComp.disabledTime > 0) {
+            spriteComp.shaderID = inputComp.dashShader;
+        } else {
+            spriteComp.shaderID = NullShader;
         }
     }
 
@@ -293,7 +300,7 @@ public:
                 handleRunning(im, movementComp, collisionComp);
                 handleCoyoteAndBuffering(im, inputComp, collisionComp);
                 handleJumping(sm, im, inputComp, movementComp);
-                HandleDashing(engine, sm, im, inputComp, movementComp, gravityComp);
+                HandleDashing(engine, sm, im, inputComp, movementComp, gravityComp, spriteComp);
                 handleWallSliding(sm, im, inputComp, movementComp, collisionComp);
                 handleFriction(movementComp, collisionComp);
                 handleAnimation(sm, inputComp, movementComp, collisionComp, spriteComp);
