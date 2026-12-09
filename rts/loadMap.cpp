@@ -144,7 +144,7 @@ void AddTile(Engine& engine, TileType& type, ECSEngine::Point2D position,
                                       .timeToNextSpawn = int(ECSEngine::FRAMES_PER_SECOND * 0.6),
                                       .timeBetweenSpawns = int(ECSEngine::FRAMES_PER_SECOND * 0.4),
                                       .totalSpawns = 5,
-                                      .spawnRange = 256});
+                                      .spawnRange = 300});
     }
 }
 
