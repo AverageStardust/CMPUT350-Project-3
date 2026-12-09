@@ -166,12 +166,12 @@ public:
                                     scorePair.second.displayText = "Jump Unlocked!";
                                     scorePair.second.displayLifetime = 3.0f;
                                     sm.Play(inputComp.starSound, 0.35);
-                                } else if (scorePair.second.score == 30) {
+                                } else if (scorePair.second.score == 45) {
                                     inputComp.maxDashes = 1;
                                     scorePair.second.displayText = "Dash Unlocked!";
                                     scorePair.second.displayLifetime = 3.0f;
                                     sm.Play(inputComp.starSound, 0.35);
-                                } else if (scorePair.second.score == 60) {
+                                } else if (scorePair.second.score == 75) {
                                     inputComp.allowWallJump = true;
                                     scorePair.second.displayText = "Wall Jump Unlocked!";
                                     scorePair.second.displayLifetime = 2.5f;
@@ -180,6 +180,11 @@ public:
                                     inputComp.maxDashes = 2;
                                     scorePair.second.displayText = "Second Dash Unlocked!";
                                     scorePair.second.displayLifetime = 2.5f;
+                                    sm.Play(inputComp.starSound, 0.35);
+                                } else if (scorePair.second.score == 135) {
+                                    inputComp.maxDashes = 2;
+                                    scorePair.second.displayText = "All Stars Collected. You Win!";
+                                    scorePair.second.displayLifetime = 5.0f;
                                     sm.Play(inputComp.starSound, 0.35);
                                 } else {
                                     sm.Play(inputComp.starSound, 0.04);
