@@ -115,8 +115,8 @@ std::unordered_map<char, TileType> ReadDictionary(Engine& engine, std::ifstream&
 }
 
 void AddTile(Engine& engine, TileType& type, ECSEngine::Point2D position,
-             ECSEngine::SpriteID spawnSprite, ECSEngine::ShaderID spawnShader,
-             ECSEngine::Point2D spawnSize) {
+             ECSEngine::SpriteID spawnSprite1, ECSEngine::SpriteID spawnSprite2,
+             ECSEngine::ShaderID spawnShader, ECSEngine::Point2D spawnSize) {
     ECSEngine::EntityManager<COMPONENTS>& entityManager = engine.GetCurrentEntityManager();
     ECSEngine::EntityID entity = entityManager.CreateEntity();
 
@@ -137,7 +137,8 @@ void AddTile(Engine& engine, TileType& type, ECSEngine::Point2D position,
     if (type.symbol == 'S') {
         entityManager.AddComponent(
             entity,
-            ECSEngine::SpawnComponent{.spawnSpriteID = spawnSprite,
+            ECSEngine::SpawnComponent{.spawnSpriteID1 = spawnSprite1,
+                                      .spawnSpriteID2 = spawnSprite2,
                                       .spawnShaderID = spawnShader,
                                       .spawnSize = spawnSize,
                                       .timeToNextSpawn = int(ECSEngine::FRAMES_PER_SECOND * 0.6),
@@ -148,8 +149,8 @@ void AddTile(Engine& engine, TileType& type, ECSEngine::Point2D position,
 }
 
 void ReadMap(Engine& engine, std::ifstream& file, std::unordered_map<char, TileType>& dictonary,
-             ECSEngine::SpriteID spawnSprite, ECSEngine::ShaderID spawnShader,
-             ECSEngine::Point2D spawnSize) {
+             ECSEngine::SpriteID spawnSprite1, ECSEngine::SpriteID spawnSprite2,
+             ECSEngine::ShaderID spawnShader, ECSEngine::Point2D spawnSize) {
     expectStr(file, "map");
     file >> std::ws;
 
@@ -181,8 +182,8 @@ void ReadMap(Engine& engine, std::ifstream& file, std::unordered_map<char, TileT
 
             if (symbol != '.') {
                 if (dictonary.contains(symbol)) {
-                    AddTile(engine, dictonary[symbol], position, spawnSprite, spawnShader,
-                            spawnSize);
+                    AddTile(engine, dictonary[symbol], position, spawnSprite1, spawnSprite2,
+                            spawnShader, spawnSize);
                 } else {
                     throw std::runtime_error("Undefined tile \"" + std::string{symbol} + "\"");
                 }
@@ -192,8 +193,9 @@ void ReadMap(Engine& engine, std::ifstream& file, std::unordered_map<char, TileT
     }
 }
 
-void LoadMap(Engine& engine, const std::string& path, ECSEngine::SpriteID spawnSprite,
-             ECSEngine::ShaderID spawnShader, ECSEngine::Point2D spawnSize) {
+void LoadMap(Engine& engine, const std::string& path, ECSEngine::SpriteID spawnSprite1,
+             ECSEngine::SpriteID spawnSprite2, ECSEngine::ShaderID spawnShader,
+             ECSEngine::Point2D spawnSize) {
     std::ifstream file(path);
 
     if (!file.is_open()) {
@@ -201,7 +203,7 @@ void LoadMap(Engine& engine, const std::string& path, ECSEngine::SpriteID spawnS
     }
 
     std::unordered_map<char, TileType> dictonary = ReadDictionary(engine, file);
-    ReadMap(engine, file, dictonary, spawnSprite, spawnShader, spawnSize);
+    ReadMap(engine, file, dictonary, spawnSprite1, spawnSprite2, spawnShader, spawnSize);
 
     if (!file.eof()) {
         throw std::runtime_error("Expected end of file");

@@ -2,6 +2,7 @@
 
 #include <string>
 
+#include "BugSystem.h"
 #include "CollisionComponent.h"
 #include "EntityManager.h"
 #include "InputComponent.h"
@@ -61,11 +62,15 @@ public:
                         em.AddComponent(spawnedID, LocationComponent{.loc = spawnLocation});
 
                         em.AddComponent(spawnedID,
-                                        SpriteComponent{.spriteID = spawnComp.spawnSpriteID,
+                                        SpriteComponent{.spriteID = spawnComp.spawnSpriteID1,
                                                         .shaderID = spawnComp.spawnShaderID,
                                                         .transform = Transform2D::Translation(
-                                                            spawnComp.spawnSize / -2),
+                                                            spawnComp.spawnSize / -2) * Transform2D::Scale({0.6, 0.6}),
                                                         .worldSpace = true});
+
+                        em.AddComponent(spawnedID,
+                                        BugComponent{.spriteID1 = spawnComp.spawnSpriteID1,
+                                                     .spriteID2 = spawnComp.spawnSpriteID2});
 
                         em.AddComponent(spawnedID, CollisionComponent{
                                                        .isCollectable = true,
@@ -73,10 +78,8 @@ public:
                                                                        spawnComp.spawnSize / 2}});
 
                         em.AddComponent(spawnedID,
-                                        MovementComponent{.velocity = Point2D((rand() % 512) - 256,
+                                        MovementComponent{.velocity = Point2D((rand() % 256) - 128,
                                                                               -(rand() % 128))});
-
-                        em.AddComponent(spawnedID, GravityComponent{.acceleration = {0, 300}});
                     }
                 }
             }

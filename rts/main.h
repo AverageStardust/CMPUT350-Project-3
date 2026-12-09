@@ -1,5 +1,6 @@
 #pragma once
 
+#include "BugSystem.h"
 #include "CameraComponent.h"
 #include "CameraSystem.h"
 #include "CollisionComponent.h"
@@ -22,6 +23,7 @@
     ECSEngine::LocationComponent, ECSEngine::MovementComponent, ECSEngine::CollisionComponent, \
         ECSEngine::SpriteComponent, ECSEngine::SpawnComponent, ECSEngine::CameraComponent,     \
         ECSEngine::CameraFollower, ECSEngine::InputComponent, ECSEngine::GravityComponent,     \
-        ECSEngine::CameraShake, ECSEngine::ScoreComponent, ECSEngine::RespawnComponent
+        ECSEngine::CameraShake, ECSEngine::ScoreComponent, ECSEngine::RespawnComponent,        \
+        ECSEngine::BugComponent
 
 using Engine = ECSEngine::ECSEngine<COMPONENTS>;

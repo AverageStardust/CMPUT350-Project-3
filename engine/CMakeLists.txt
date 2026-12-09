@@ -31,6 +31,7 @@ set(ECS_ENGINE_FILES
 )
 
 set(ECS_COMPONENT_FILES
+    BugComponent.h
     CameraComponent.h
     CollisionComponent.h
     InputComponent.h
@@ -42,6 +43,7 @@ set(ECS_COMPONENT_FILES
 
 set(ECS_SYSTEM_FILES
     System.h
+    BugSystem.h
     CameraSystem.h
     ScoreSystem.h
     SpriteSystem.h

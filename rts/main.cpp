@@ -2,6 +2,7 @@
 
 #include <memory>
 
+#include "BugSystem.h"
 #include "CameraComponent.h"
 #include "ECSEngine.h"
 #include "Entity.h"
@@ -53,10 +54,12 @@ int main(int argc, char* argv[]) {
     auto& sp = engine.GetSpriteManager();
 
     // Load maps
-    ECSEngine::SpriteID spawnerSprite = sp.RegisterSprite(
-        resourcePath("spritesheet-tiles-default.png"), {10 * 64 + 12, 5 * 64 + 12, 40, 40});
+    ECSEngine::SpriteID spawnerSprite1 = sp.RegisterSprite(
+        resourcePath("spritesheet-enemies-default.png"), {5 * 64, 3 * 64, 64, 64});
+    ECSEngine::SpriteID spawnerSprite2 = sp.RegisterSprite(
+        resourcePath("spritesheet-enemies-default.png"), {5 * 64, 4 * 64, 64, 64});
 
-    LoadMap(engine, resourcePath("world.map"), spawnerSprite, sparkleShader, {40, 40});
+    LoadMap(engine, resourcePath("world.map"), spawnerSprite1, spawnerSprite2, sparkleShader, {28, 28});
 
     // Load sprites
     std::string characterSheet = resourcePath("spritesheet-characters-default.png");
@@ -118,6 +121,7 @@ int main(int argc, char* argv[]) {
     // Add all systems
     auto& sm = engine.GetCurrentSystemManager();
     sm.AddSystem(std::make_unique<ECSEngine::InputSystem<COMPONENTS>>());
+    sm.AddSystem(std::make_unique<ECSEngine::BugSystem<COMPONENTS>>());
     sm.AddSystem(std::make_unique<ECSEngine::GravitySystem<COMPONENTS>>());
     sm.AddSystem(std::make_unique<ECSEngine::MovementSystem<COMPONENTS>>());
     sm.AddSystem(std::make_unique<ECSEngine::CollisionLateSystem<COMPONENTS>>());
