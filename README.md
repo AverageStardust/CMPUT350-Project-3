@@ -11,6 +11,9 @@
 - Inputs are handled by an Input Manager.
 - The game keeps its speed and acceleration units in pixels/second and pixels/second^2. Thus it's nearly able to deal with variable framerate (however, the game is locked at 60fps because of the current drag implementation).
 - Dynamic camera screen percentages are slightly different from those listed in spec.
+- Rendering is done in batches, and seperated by shader and scene.
+- Rendering is ordered first by location in the scene stack, then by depth number within the stack.
+- Spawners create 5 flies that do flocking and are attracted to the player. Flocking forces are calculated without a spacial repercentation, so they take O(n^2) time.
 
 ## Contributions
 ### Wren Durbano
