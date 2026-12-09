@@ -37,6 +37,7 @@ int main(int argc, char* argv[]) {
 
     auto& shm = engine.GetShaderManager();
     ECSEngine::ShaderID sparkleShader = shm.RegisterShader("", resourcePath("sparkle.frag"));
+    ECSEngine::ShaderID speedShader = shm.RegisterShader(resourcePath("speed.vert"), resourcePath("speed.frag"));
 
     // Load sounds
     auto& som = engine.GetSoundManager();
@@ -79,7 +80,7 @@ int main(int argc, char* argv[]) {
     em.AddComponent(player,
                     ECSEngine::InputComponent(idleSprite, walk1Sprite, walk2Sprite, jumpSprite,
                                               fallSprite, dashSprite, footstepSound, landingSound,
-                                              jumpSound, jumpHighSound, dashSound, starSound));
+                                              jumpSound, jumpHighSound, dashSound, starSound, speedShader));
 
     em.AddComponent(
         player, ECSEngine::CollisionComponent{.localBounds = ECSEngine::Rect(-22, -70, 44, 70)});
