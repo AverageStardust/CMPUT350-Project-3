@@ -1,4 +1,4 @@
-# CMPUT 350 HW 2
+# CMPUT 350 HW 3
 
 ## Programming Referances
 - https://en.cppreference.com/cpp
@@ -11,10 +11,13 @@
 - Inputs are handled by an Input Manager.
 - The game keeps its speed and acceleration units in pixels/second and pixels/second^2. Thus it's nearly able to deal with variable framerate (however, the game is locked at 60fps because of the current drag implementation).
 - Dynamic camera screen percentages are slightly different from those listed in spec.
-- 67
+- Rendering is done in batches, and seperated by shader and scene.
+- Rendering is ordered first by location in the scene stack, then by depth number within the stack.
+- Spawners create 5 flies that do flocking and are attracted to the player. Flocking forces are calculated without a spacial repercentation, so they take O(n^2) time.
 
 ## Contributions
 ### Wren Durbano
+#### Project Part 2
 - Custom storage system
 - MathUtil (copied from Project 1)
 - Map loading
@@ -33,9 +36,17 @@
 - Screenshake
 - Spawner
 - General optimization, fixes, & polish
-- 67
+#### Project Part 3
+- Update Sprite Manager
+- Add shaders & depth sorting
+- Create third parallax layer
+- Changes to physics and camera
+- Add text popups
+- Make abilities unlockable
+- Add flocking to collectibles
 
 ### Liam Latham
+#### Project Part 2
 - Sound Manager
 - Sprite Manager
 - CollisionLate System
@@ -45,3 +56,11 @@
 - Score System
 - Create/initialize Player
 - Collectables
+#### Project Part 3
+- Scene.h
+- Update ECSEngine
+- Initialize scenes in main
+- Add title scene
+- Add pause scene
+- Shader Manager
+- Design level
