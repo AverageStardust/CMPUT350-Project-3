@@ -157,11 +157,11 @@ public:
 
 
                             for (auto& scorePair : scoreStore) {
-                                scorePair.second.score += 5;
+                                scorePair.second.score += 3;
 
                                 SoundManager& sm = engine->GetSoundManager();
 
-                                if (scorePair.second.score == 5) {
+                                if (scorePair.second.score == 3) {
                                     inputComp.allowJump = true;
                                     scorePair.second.displayText = "Jump Unlocked! Press z to jump!";
                                     scorePair.second.displayLifetime = 3.0f;
